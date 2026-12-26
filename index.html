@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<meta name="theme-color" content="#07070b">
+<meta name="description" content="DRAMA.AI investor demo: AI vertical short dramas, from RM 6.90 a month.">
+<title>DRAMA.AI · Investor Demo</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307070b'/%3E%3Ccircle cx='32' cy='32' r='22' fill='%23d81f4a'/%3E%3Ctext x='32' y='40' font-family='Georgia,serif' font-size='20' font-weight='700' fill='%23fff' text-anchor='middle'%3EDA%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#07070b; --panel:#12121a; --panel2:#181822; --line:rgba(255,255,255,.08);
+  --text:#f4efe8; --muted:#9a95a3; --red:#d81f4a; --red2:#ef3b62; --gold:#e2bf86; --gold2:#f0d3a4;
+  --serif:Georgia,"Times New Roman","Songti SC","STSong",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;height:100%;background:var(--bg);color:var(--text);font-family:var(--sans);overflow:hidden}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+.stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:var(--bg)}
+.app{position:relative;width:100%;height:100%;background:var(--bg);overflow:hidden;display:flex;flex-direction:column}
+.desk-note{display:none}
+@media (min-width:760px){
+  .stage{background:radial-gradient(ellipse at 20% 10%,#2a0d18 0%,transparent 55%),radial-gradient(ellipse at 85% 90%,#241a0c 0%,transparent 50%),#050507}
+  .app{width:390px;height:min(844px,calc(100vh - 64px));border-radius:46px;border:10px solid #1b1b24;box-shadow:0 0 0 1px #2c2c38,0 40px 90px rgba(0,0,0,.7),0 0 120px rgba(216,31,74,.12)}
+  .desk-note{display:block;position:fixed;bottom:14px;left:0;right:0;text-align:center;font-size:11px;letter-spacing:.22em;color:#6f6a78;text-transform:uppercase}
+}
+.views{position:relative;flex:1;overflow:hidden}
+.view{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;display:none;padding-bottom:24px}
+.view.on{display:block}
+.view::-webkit-scrollbar{display:none}
+.pad{padding:0 20px}
+
+/* header */
+.top{display:flex;align-items:flex-start;justify-content:space-between;padding:calc(18px + env(safe-area-inset-top)) 20px 14px}
+.eyebrow{font-size:11px;letter-spacing:.26em;color:var(--gold);text-transform:uppercase;font-weight:600}
+h1.brand{font-family:var(--serif);font-size:40px;line-height:1.05;margin:6px 0 0;font-weight:700;letter-spacing:-.01em}
+h1.page{font-family:var(--serif);font-size:38px;line-height:1.05;margin:6px 0 0;font-weight:700}
+.badge{border:1px solid rgba(226,191,134,.55);color:var(--gold);border-radius:999px;padding:7px 13px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;margin-top:6px;white-space:nowrap}
+
+/* hero */
+.hero{position:relative;margin:6px 20px 0;border-radius:26px;overflow:hidden;aspect-ratio:1/1.08;background:#0b1220}
+.hero svg.art{position:absolute;inset:0;width:100%;height:100%}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,7,11,.15) 0%,rgba(7,7,11,0) 42%,rgba(7,7,11,.6) 68%,rgba(7,7,11,.95) 100%)}
+.hero .copy{position:absolute;left:20px;right:20px;bottom:18px}
+.hero-k{position:absolute;top:18px;left:0;right:0;text-align:center;font-size:11px;letter-spacing:.22em;font-weight:700}
+.hero .row{flex-wrap:nowrap}
+.hero .btn{padding:12px 16px;white-space:nowrap}
+.hero{aspect-ratio:1/1.2}
+.meta{font-size:11px;letter-spacing:.2em;color:var(--gold);text-transform:uppercase;font-weight:600}
+.hero h2{font-family:var(--serif);font-size:38px;margin:6px 0 8px;line-height:1.05}
+.hero p{margin:0 0 16px;font-size:17px;line-height:1.4;color:#e6e1da;max-width:300px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;padding:13px 20px;font-weight:700;font-size:16px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.08);transition:transform .12s ease,filter .12s}
+.btn:active{transform:scale(.97)}
+.btn.red{background:linear-gradient(180deg,var(--red2),var(--red));border-color:transparent;box-shadow:0 8px 24px rgba(216,31,74,.35)}
+.btn.gold{background:linear-gradient(180deg,var(--gold2),#d9b173);color:#1a1208;border-color:transparent}
+.btn.block{display:flex;width:100%}
+.btn.ghost{background:rgba(255,255,255,.06)}
+
+/* chips */
+.chips{display:flex;gap:8px;overflow-x:auto;padding:22px 20px 6px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;padding:9px 16px;border-radius:999px;background:var(--panel2);color:#a9a4b0;font-size:14px;border:1px solid var(--line)}
+.chip.on{color:#ff8aa3;border-color:rgba(216,31,74,.7);background:rgba(216,31,74,.12)}
+.sec{font-family:var(--serif);font-size:24px;margin:18px 20px 12px;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:0 20px}
+.card{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:9/14;background:#111;text-align:left}
+.card svg{position:absolute;inset:0;width:100%;height:100%}
+.card .lbl{position:absolute;left:8px;right:8px;bottom:8px;font-size:10px;color:#d9d3cb;line-height:1.25}
+.card .lbl b{display:block;font-family:var(--serif);font-size:12px;color:#fff;font-weight:700}
+.card .lbl span{color:var(--gold);font-size:9px;letter-spacing:.04em}
+.rail{display:flex;gap:12px;overflow-x:auto;padding:0 20px 4px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.rail .card{flex:0 0 118px}
+
+/* tabbar */
+.tabs{flex:0 0 auto;display:grid;grid-template-columns:repeat(4,1fr);background:rgba(8,8,12,.96);border-top:1px solid var(--line);padding:12px 6px calc(14px + env(safe-area-inset-bottom))}
+.tabs button{color:#7d7886;font-size:13px;font-weight:600;padding:6px 0}
+.tabs button.on{color:#fff}
+.app.playing .tabs{display:none}
+
+/* sheets */
+.scrim{position:absolute;inset:0;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .25s;z-index:20}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:absolute;left:0;right:0;bottom:0;max-height:88%;background:#14141c;border-radius:26px 26px 0 0;transform:translateY(105%);transition:transform .32s cubic-bezier(.2,.8,.2,1);z-index:21;overflow-y:auto;visibility:hidden;padding:10px 20px calc(24px + env(safe-area-inset-bottom));box-shadow:0 -20px 60px rgba(0,0,0,.6)}
+.sheet.on{transform:translateY(0);visibility:visible}
+.sheet::-webkit-scrollbar{display:none}
+.grab{width:44px;height:5px;border-radius:3px;background:#4a4654;margin:4px auto 14px}
+.dhead{display:flex;gap:14px}
+.dposter{flex:0 0 96px;aspect-ratio:9/14;border-radius:12px;overflow:hidden;position:relative}
+.dposter svg{position:absolute;inset:0;width:100%;height:100%}
+.dhead h3{font-family:var(--serif);font-size:30px;margin:4px 0 4px;line-height:1.05}
+.dhead .eps{color:#cfc9c2;font-size:15px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.tag{font-size:12px;padding:5px 10px;border-radius:999px;background:#1f1f2a;color:#bdb7c2;border:1px solid var(--line)}
+.syn{color:#d6d0c9;font-size:15px;line-height:1.5;margin:14px 0 16px}
+.epgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:14px}
+.ep{aspect-ratio:1/1;border-radius:14px;background:#1a1a24;border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:16px}
+.ep small{font-size:11px;color:#9a95a3}
+.ep.cur{border-color:var(--gold);box-shadow:inset 0 0 0 1px rgba(226,191,134,.4)}
+.ep.locked{color:#cfc9c2}
+.ep .lk{font-size:14px;line-height:1}
+.sheet h3.pt{font-family:var(--serif);font-size:28px;margin:2px 0 10px}
+.sheet .pdesc{color:#d6d0c9;font-size:15px;line-height:1.5;margin:0 0 18px}
+.stack{display:flex;flex-direction:column;gap:10px}
+
+/* player */
+.player{position:absolute;inset:0;background:#000;display:none;z-index:10;overflow:hidden;touch-action:none}
+.player.on{display:block}
+.player canvas{position:absolute;inset:0;width:100%;height:100%}
+.player .pshade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,0) 18%,rgba(0,0,0,0) 45%,rgba(0,0,0,.72) 78%,rgba(0,0,0,.92) 100%);pointer-events:none}
+.phead{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:calc(14px + env(safe-area-inset-top)) 16px 0;z-index:3}
+.phead .back,.phead .menu{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;background:rgba(0,0,0,.18)}
+.phead .ttl{text-align:center}
+.phead .ttl b{display:block;font-family:var(--serif);font-size:20px}
+.phead .ttl span{font-size:13px;color:#d8d2cb}
+.intro{position:absolute;left:0;right:0;top:34%;text-align:center;z-index:2;pointer-events:none;transition:opacity .6s}
+.intro .k{font-size:12px;letter-spacing:.18em;color:#bfe3dc;font-weight:700}
+.intro h2{font-family:var(--serif);font-size:40px;margin:14px 0 8px}
+.intro .e{color:var(--gold);font-size:17px}
+.side{position:absolute;right:12px;bottom:250px;display:flex;flex-direction:column;gap:10px;z-index:3}
+.side button{width:52px;height:52px;border-radius:16px;background:rgba(10,10,16,.55);border:1px solid rgba(255,255,255,.08);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:10px;color:#e8e3dc;backdrop-filter:blur(6px)}
+.side button .ic{font-size:20px;line-height:1}
+.side button.on{color:#ff6b88}
+.side button.on.save{color:var(--gold)}
+.pbottom{position:absolute;left:0;right:0;bottom:0;padding:0 16px calc(14px + env(safe-area-inset-bottom));z-index:3}
+.spk{font-size:11px;letter-spacing:.18em;color:var(--gold);font-weight:700;text-transform:uppercase}
+.sub{font-family:var(--serif);font-size:23px;line-height:1.25;margin:4px 0 14px;min-height:58px;text-shadow:0 2px 10px rgba(0,0,0,.7)}
+.sub.zh{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC",var(--sans);font-weight:600}
+.ctrls{display:flex;gap:8px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
+.pill{min-width:44px;height:36px;padding:0 12px;border-radius:999px;background:rgba(16,16,24,.7);border:1px solid rgba(255,255,255,.1);font-size:14px;color:#cfc9c2;display:inline-flex;align-items:center;justify-content:center}
+.pill.on{color:#ff8aa3;border-color:rgba(216,31,74,.8);background:rgba(216,31,74,.16)}
+.ctrls .sp{flex:1}
+.scrub{position:relative;height:22px;display:flex;align-items:center;touch-action:none}
+.scrub .track{position:absolute;left:0;right:0;height:4px;border-radius:2px;background:rgba(255,255,255,.18)}
+.scrub .fill{position:absolute;left:0;height:4px;border-radius:2px;background:linear-gradient(90deg,#b3163c,var(--red2))}
+.scrub .knob{position:absolute;width:16px;height:16px;border-radius:50%;background:#ff5c7c;border:2px solid #fff;transform:translateX(-50%);box-shadow:0 0 0 3px rgba(216,31,74,.25)}
+.times{display:flex;justify-content:space-between;font-size:12px;color:#cfc9c2;margin:2px 0 10px}
+.times b{font-weight:500;color:#fff}
+.pnav{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pnav button{height:46px;border-radius:999px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.08);font-weight:700;font-size:16px}
+.paused-ic{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:74px;height:74px;border-radius:50%;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;font-size:30px;z-index:2;pointer-events:none}
+.paused-ic.on{display:flex}
+.swipehint{position:absolute;right:16px;top:70px;font-size:11px;color:rgba(255,255,255,.55);z-index:2;letter-spacing:.08em;transition:opacity 1s}
+
+/* ad */
+.ad{position:absolute;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:30;padding:20px}
+.ad.on{display:flex}
+.adbox{width:100%;max-width:340px;background:#17151f;border:1px solid rgba(226,191,134,.35);border-radius:24px;padding:26px 22px;text-align:center}
+.adbox .k{font-size:11px;letter-spacing:.2em;color:var(--gold);font-weight:700}
+.adbox h3{font-family:var(--serif);font-size:30px;margin:10px 0 6px}
+.adbox p{margin:0;color:#d6d0c9;font-size:15px;line-height:1.45}
+.adbox .count{font-family:var(--serif);font-size:64px;color:var(--gold);margin:14px 0 4px;line-height:1}
+.adbox .st{color:#e6e1da;margin-bottom:14px}
+.adbox .btn{padding:10px 22px}
+
+/* plans */
+.profile{margin:6px 20px 14px;display:flex;gap:14px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:16px}
+.avatar{width:56px;height:56px;border-radius:50%;background:linear-gradient(180deg,var(--red2),#a3123a);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:700;font-size:20px}
+.profile b{font-size:18px;display:block}
+.profile span{color:#bdb7c2;font-size:15px}
+.seg{margin:0 20px 16px;display:grid;grid-template-columns:1fr 1fr;background:var(--panel);border-radius:999px;padding:4px;border:1px solid var(--line)}
+.seg button{height:44px;border-radius:999px;color:#9a95a3;font-weight:600;font-size:16px}
+.seg button.on{background:linear-gradient(180deg,var(--red2),var(--red));color:#fff}
+.plan{margin:0 20px 14px;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:18px}
+.plan.rec{border-color:rgba(226,191,134,.55)}
+.plan .ph{display:flex;justify-content:space-between;align-items:baseline}
+.plan h3{font-family:var(--serif);font-size:26px;margin:0}
+.plan .price{font-family:var(--serif);font-size:24px;font-weight:700}
+.plan .price small{font-size:13px;color:#bdb7c2;font-family:var(--sans);font-weight:500}
+.plan .rec-k{font-size:10px;letter-spacing:.2em;color:var(--gold);font-weight:700;margin-top:4px}
+.plan .sub2{color:#cfc9c2;margin:6px 0 8px;font-size:15px}
+.plan ul{margin:6px 0 16px;padding-left:18px;color:#d6d0c9;font-size:15px;line-height:1.6}
+.plan .btn.cur{background:rgba(255,255,255,.06);color:#a9a4b0}
+.plan .btn.curplan{background:linear-gradient(180deg,#b3163c,#8e1030)}
+.cmp{margin:0 20px 16px;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:18px}
+.cmp h3{font-family:var(--serif);font-size:28px;margin:4px 0 6px}
+.cmp p{color:#cfc9c2;margin:0 0 12px;font-size:15px;line-height:1.45}
+.cmp table{width:100%;border-collapse:collapse;font-size:15px}
+.cmp th{text-align:left;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.cmp th:last-child,.cmp td:last-child{text-align:right}
+.cmp td{padding:11px 0;border-bottom:1px solid var(--line);color:#d6d0c9}
+.cmp tr.ours td{color:var(--gold);font-weight:700}
+.cmp .fine{font-size:12px;color:#8d8896;margin:12px 0 0}
+.reset{margin:4px 20px 10px;width:calc(100% - 40px);height:52px;border-radius:999px;border:1px solid rgba(216,31,74,.6);color:#ffd9e1;font-weight:600;font-size:16px}
+.demo-note{margin:0 20px 10px;font-size:12px;color:#7d7886;text-align:center}
+
+/* my list */
+.lib{display:flex;flex-direction:column;gap:10px;padding:0 20px}
+.li{display:flex;gap:14px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:10px;text-align:left;width:100%}
+.li .th{flex:0 0 58px;aspect-ratio:9/14;border-radius:10px;overflow:hidden;position:relative}
+.li .th svg{position:absolute;inset:0;width:100%;height:100%}
+.li b{font-size:17px;display:block;margin-bottom:4px}
+.li span{color:#bdb7c2;font-size:14px}
+.li .bar{height:3px;background:rgba(255,255,255,.12);border-radius:2px;margin-top:8px;overflow:hidden}
+.li .bar i{display:block;height:100%;background:var(--red2)}
+.empty{color:#8d8896;font-size:14px;padding:6px 20px 4px}
+
+/* toast */
+.toast{position:absolute;left:50%;bottom:96px;transform:translate(-50%,20px);background:rgba(24,24,34,.96);border:1px solid rgba(255,255,255,.12);padding:11px 18px;border-radius:14px;font-size:14px;opacity:0;pointer-events:none;transition:all .25s;z-index:40;white-space:nowrap;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.app.playing .toast{bottom:150px}
+</style>
+</head>
+<body>
+<div class="stage">
+<div class="app" id="app">
+  <div class="views">
+    <!-- HOME -->
+    <section class="view on" id="v-home" data-view="home">
+      <div class="top">
+        <div><div class="eyebrow">AI Vertical Originals</div><h1 class="brand">DRAMA.AI</h1></div>
+        <div class="badge">Live Demo</div>
+      </div>
+      <div class="hero" id="hero"></div>
+      <div class="chips" id="chips"></div>
+      <h2 class="sec" id="trendTitle">Trending Now</h2>
+      <div class="grid" id="grid"></div>
+      <h2 class="sec">New This Week</h2>
+      <div class="rail" id="rail"></div>
+    </section>
+
+    <!-- MY LIST -->
+    <section class="view" id="v-list" data-view="list">
+      <div class="top">
+        <div><div class="eyebrow">Your Library</div><h1 class="page">My List</h1></div>
+      </div>
+      <h2 class="sec" style="margin-top:4px">Continue Watching</h2>
+      <div class="lib" id="cont"></div>
+      <h2 class="sec">Bookmarked series</h2>
+      <div class="grid" id="saved"></div>
+    </section>
+
+    <!-- PLANS -->
+    <section class="view" id="v-plans" data-view="plans">
+      <div class="top">
+        <div><div class="eyebrow">Profile & Membership</div><h1 class="page">Plans</h1></div>
+        <div class="badge">Investor Demo</div>
+      </div>
+      <div class="profile"><div class="avatar">DA</div><div><b>Founder preview</b><span id="tierLine">Current tier: Free</span></div></div>
+      <div class="seg" id="billing"><button data-b="monthly">Monthly</button><button data-b="annual" class="on">Annual</button></div>
+      <div id="planCards"></div>
+      <div class="cmp">
+        <div class="eyebrow">Malaysia Price Comparison</div>
+        <h3>Capped at RM 9.90</h3>
+        <p>DRAMA.AI stays under a hawker dinner. General streaming and coin walls do not.</p>
+        <table>
+          <thead><tr><th>Plan</th><th>Monthly</th></tr></thead>
+          <tbody>
+            <tr class="ours"><td>DRAMA.AI Starter</td><td>RM 6.90</td></tr>
+            <tr class="ours"><td>DRAMA.AI Plus</td><td>RM 9.90</td></tr>
+            <tr><td>Netflix Mobile</td><td>RM 19.90</td></tr>
+            <tr><td>Netflix Basic</td><td>RM 33.90</td></tr>
+            <tr><td>Netflix Standard</td><td>RM 55.90</td></tr>
+            <tr><td>Netflix Premium</td><td>RM 69.90</td></tr>
+            <tr><td>Typical coin wall, 70 eps</td><td>RM 105–210</td></tr>
+          </tbody>
+        </table>
+        <p class="fine">Netflix Malaysia figures use the post-September 2026 listed plans. Coin-wall range is an illustrative pay-per-episode comparison.</p>
+      </div>
+      <button class="reset" id="resetBtn">Reset Demo State</button>
+      <p class="demo-note">Demo only. No payment is taken and no real subscription starts.</p>
+    </section>
+
+    <!-- PLAYER -->
+    <div class="player" id="player">
+      <canvas id="cv"></canvas>
+      <div class="pshade"></div>
+      <div class="phead">
+        <button class="back" id="pBack" aria-label="Back">←</button>
+        <div class="ttl"><b id="pTitle"></b><span id="pEp"></span></div>
+        <button class="menu" id="pMenu" aria-label="Episodes">☰</button>
+      </div>
+      <div class="swipehint" id="swipeHint">Swipe up for next</div>
+      <div class="intro" id="intro"></div>
+      <div class="paused-ic" id="pausedIc">▶</div>
+      <div class="side">
+        <button id="likeBtn"><span class="ic">♡</span><span>Like</span></button>
+        <button id="saveBtn"><span class="ic">☆</span><span>Save</span></button>
+        <button id="muteBtn"><span class="ic">Mute</span><span>Sound</span></button>
+      </div>
+      <div class="pbottom">
+        <div class="spk" id="spk">NARRATOR</div>
+        <div class="sub" id="sub"></div>
+        <div class="ctrls">
+          <button class="pill lang on" data-l="en">EN</button>
+          <button class="pill lang" data-l="zh">中文</button>
+          <button class="pill lang" data-l="bm">BM</button>
+          <span class="sp"></span>
+          <button class="pill spd on" data-s="1">1x</button>
+          <button class="pill spd" data-s="1.5">1.5x</button>
+          <button class="pill spd" data-s="2">2x</button>
+        </div>
+        <div class="scrub" id="scrub"><div class="track"></div><div class="fill" id="fill"></div><div class="knob" id="knob"></div></div>
+        <div class="times"><span id="tCur">0:00</span><b id="tState">Playing</b><span id="tDur">0:36</span></div>
+        <div class="pnav"><button id="prevBtn">Prev</button><button id="playBtn">Pause</button><button id="nextBtn">Next</button></div>
+      </div>
+    </div>
+  </div>
+
+  <nav class="tabs" id="tabs">
+    <button data-t="home" class="on">Home</button>
+    <button data-t="foryou">For You</button>
+    <button data-t="list">My List</button>
+    <button data-t="plans">Plans</button>
+  </nav>
+
+  <!-- SERIES DRAWER -->
+  <div class="scrim" id="scrim"></div>
+  <div class="sheet" id="drawer" role="dialog" aria-label="Series details"></div>
+
+  <!-- PAYWALL -->
+  <div class="sheet" id="paywall" role="dialog" aria-label="Locked episode"></div>
+
+  <!-- AD -->
+  <div class="ad" id="ad">
+    <div class="adbox">
+      <div class="k">DEMO AD · NO REAL ADVERTISER</div>
+      <h3>DRAMA.AI Plus</h3>
+      <p>Full catalogue. No coin walls. From RM 6.90.</p>
+      <div class="count" id="adCount">5</div>
+      <div class="st" id="adStatus">Unlocking Episode 6 in 5s</div>
+      <button class="btn ghost" id="adCancel">Cancel</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+</div>
+<div class="desk-note">DRAMA.AI · Investor Demo · Best viewed on iPhone</div>
+</div>
+
+<script>
+(function(){
+"use strict";
+
+/* ---------------- data ---------------- */
+var SERIES = [
+  {id:"signal", title:"Signal Lost", genre:"Sci-Fi", eps:72, year:2026, tags:["Sci-Fi","Mystery","Kuala Lumpur"],
+   hook:"A night engineer hears tomorrow speaking in her own voice.",
+   syn:"In rain-soaked Kuala Lumpur, signal engineer Aina Rahman catches a broadcast from a tower that was never finished. The voice on the line is hers — recorded one day ahead — and it is begging the city to stay indoors. With her supervisor Reza Malik, she follows the illegal frequency through flooded service tunnels, corporate black sites, and a version of Merdeka that exists only after midnight.",
+   epTitles:["The Unfinished Tower","The Day Ahead","Static in the Tunnel","Frequency 118","The Second Skyline","Her Voice, Tomorrow","Black Site","Rain Code"],
+   cast:[{skin:"#c98a62",hair:"#1d1412",style:"long",top:"#232a44",accent:"#3fe0d0"},{skin:"#b97a55",hair:"#1a1412",style:"short",top:"#2b3350",accent:"#d9b98a"}],
+   art:{sky:["#0a1628","#12304a"],glow:"#2aa6a0",win:"#3fe0d0",win2:"#d9c27a",motif:"rain"},
+   lines:[
+    {s:"NARRATOR",en:"The floodlights of Merdeka 118 cut the rain like a second skyline.",zh:"独立广场118的探照灯切开雨幕，像第二道天际线。",bm:"Lampu limpah Merdeka 118 membelah hujan seperti ufuk kedua."},
+    {s:"AINA",en:"That tower was never finished. So who is broadcasting from it?",zh:"那座塔从来没有完工。那是谁在里面广播？",bm:"Menara itu tidak pernah siap. Jadi siapa yang menyiar dari situ?"},
+    {s:"REZA",en:"The signal is stamped one day ahead. Tomorrow, Aina.",zh:"信号的时间戳是一天之后。是明天，Aina。",bm:"Isyarat itu bertarikh sehari lebih awal. Esok, Aina."},
+    {s:"AINA",en:"Play it again. That voice… it's mine.",zh:"再播一次。那个声音……是我的。",bm:"Mainkan sekali lagi. Suara itu… suara saya."},
+    {s:"VOICE",en:"Stay indoors. Whatever you do, don't answer the tower.",zh:"待在室内。无论如何，别回应那座塔。",bm:"Kekal di dalam. Apa pun berlaku, jangan jawab menara itu."},
+    {s:"NARRATOR",en:"At midnight, every phone in the city lit up with her name.",zh:"午夜时分，全城的手机都亮起了她的名字。",bm:"Pada tengah malam, setiap telefon di bandar menyala dengan namanya."}]},
+  {id:"lanterns", title:"Nine Lanterns", genre:"Fantasy", eps:68, year:2026, tags:["Fantasy","Romance","Myth"],
+   hook:"Nine lanterns. One wish. A debt older than the river.",
+   syn:"Lantern maker Mei Lin inherits a workshop where each lantern holds a borrowed wish. When the ninth lantern goes dark on the eve of the river festival, a fox spirit arrives to collect a debt her grandmother never repaid — and offers Mei Lin a bargain that could rewrite both their fates.",
+   epTitles:["The Ninth Flame","The Collector","Borrowed Wishes","River Festival","Foxfire","The Grandmother's Ledger"],
+   cast:[{skin:"#e0a882",hair:"#140f12",style:"bun",top:"#3a1f4a",accent:"#f2b33d"},{skin:"#d9a27c",hair:"#e8e2d8",style:"short",top:"#2a2340",accent:"#f2b33d"}],
+   art:{sky:["#1a0d33","#3a1760"],glow:"#f2b33d",win:"#f2b33d",win2:"#ff7a59",motif:"lanterns"},
+   lines:[
+    {s:"NARRATOR",en:"On the eve of the river festival, the ninth lantern went dark.",zh:"河灯节前夕，第九盏灯笼熄灭了。",bm:"Pada malam perayaan sungai, tanglung kesembilan padam."},
+    {s:"MEI LIN",en:"Grandmother lit these every year. Why won't this one burn?",zh:"祖母每年都会点亮它们。为什么这一盏点不着？",bm:"Nenek menyalakannya setiap tahun. Kenapa yang ini tidak menyala?"},
+    {s:"FOX SPIRIT",en:"Because a wish was borrowed here. And debts always come due.",zh:"因为这里借过一个愿望。而债，总会到期。",bm:"Kerana satu hajat dipinjam di sini. Dan hutang pasti dituntut."},
+    {s:"MEI LIN",en:"Then tell me the price.",zh:"那就告诉我代价。",bm:"Kalau begitu, beritahu saya harganya."},
+    {s:"FOX SPIRIT",en:"Light all nine before dawn, and I will forget her name.",zh:"天亮前点亮九盏灯，我就忘了她的名字。",bm:"Nyalakan kesembilan sebelum subuh, dan saya akan lupakan namanya."},
+    {s:"NARRATOR",en:"Above the river, eight flames waited. The ninth was listening.",zh:"河面之上，八簇火光等待着。第九盏，正在聆听。",bm:"Di atas sungai, lapan nyalaan menunggu. Yang kesembilan sedang mendengar."}]},
+  {id:"orchard", title:"Orchard After Rain", genre:"Historical", eps:64, year:2026, tags:["Historical","Family","1950s"],
+   hook:"A forbidden letter arrives at the durian orchard.",
+   syn:"In 1950s Malaya, Siti returns to her family's durian orchard after years away and finds a letter hidden in the storeroom — written by her late father to someone the family refuses to name. As the harvest begins, old loyalties and a buried promise surface with the rain.",
+   epTitles:["The Letter","Harvest","The Storeroom","After the Rain","A Name Unspoken","The Promise"],
+   cast:[{skin:"#c68a60",hair:"#1a1210",style:"tudung",top:"#8e2f4a",accent:"#e2bf86"},{skin:"#b57a52",hair:"#2a2018",style:"songkok",top:"#e8e0d0",accent:"#6b8f5a"}],
+   art:{sky:["#2a160c","#5a2f18"],glow:"#7fae62",win:"#e2bf86",win2:"#c8643c",motif:"orchard"},
+   lines:[
+    {s:"NARRATOR",en:"The rain had just stopped when Siti came home to the orchard.",zh:"雨刚停，Siti 回到了果园的家。",bm:"Hujan baru berhenti apabila Siti pulang ke dusun."},
+    {s:"SITI",en:"Mak, whose handwriting is this? It looks like Ayah's.",zh:"妈，这是谁的字迹？看起来像爸爸的。",bm:"Mak, tulisan siapa ini? Nampak macam tulisan Ayah."},
+    {s:"MAK",en:"Some letters are kept so they are never read.",zh:"有些信被收起来，就是为了永远不被读到。",bm:"Ada surat disimpan supaya tidak pernah dibaca."},
+    {s:"SITI",en:"Then why keep it in the storeroom for twenty years?",zh:"那为什么要在储藏室里藏二十年？",bm:"Kalau begitu, kenapa simpan di stor selama dua puluh tahun?"},
+    {s:"MAK",en:"Because the harvest remembers what we try to forget.",zh:"因为收成记得我们想要忘记的事。",bm:"Kerana musim menuai mengingati apa yang kita cuba lupakan."},
+    {s:"NARRATOR",en:"By morning, the whole village knew the letter had been opened.",zh:"到了早晨，全村都知道那封信被拆开了。",bm:"Menjelang pagi, seluruh kampung tahu surat itu telah dibuka."}]},
+  {id:"corner", title:"The Corner Office", genre:"Workplace", eps:70, year:2026, tags:["Workplace","Revenge","KLCC"],
+   hook:"Fired on a Friday. Promoted by a stranger on Monday.",
+   syn:"Junior analyst Hana is escorted out of a glass tower on a Friday afternoon. On Monday, an anonymous investor offers her a seat on the very board that fired her — on one condition: she must find out who has been selling the company's secrets.",
+   epTitles:["Friday, 5 PM","The Offer","Monday Board","The Leak","Glass Walls","Counteroffer"],
+   cast:[{skin:"#d8a27e",hair:"#221816",style:"bob",top:"#1f2a3a",accent:"#7fb3ff"},{skin:"#c08a64",hair:"#3a3a3e",style:"short",top:"#2a2a30",accent:"#cfd6e0"}],
+   art:{sky:["#0b1220","#1c2c48"],glow:"#7fb3ff",win:"#9cc4ff",win2:"#f0d3a4",motif:"office"},
+   lines:[
+    {s:"NARRATOR",en:"At 5 PM on Friday, Hana's access card stopped working.",zh:"周五下午五点，Hana 的门禁卡失效了。",bm:"Pada 5 petang Jumaat, kad akses Hana berhenti berfungsi."},
+    {s:"BOSS",en:"Clear your desk. Security will walk you out.",zh:"收拾你的桌子。保安会送你出去。",bm:"Kemaskan meja awak. Pengawal akan iringi awak keluar."},
+    {s:"HANA",en:"Three years. And not one reason?",zh:"三年了。连一个理由都没有？",bm:"Tiga tahun. Dan tiada satu pun sebab?"},
+    {s:"STRANGER",en:"Monday, 9 AM. The boardroom. Come alone.",zh:"周一早上九点。董事会会议室。一个人来。",bm:"Isnin, 9 pagi. Bilik lembaga. Datang seorang diri."},
+    {s:"HANA",en:"Who are you, and why do you know my name?",zh:"你是谁？你怎么知道我的名字？",bm:"Siapa awak, dan kenapa awak tahu nama saya?"},
+    {s:"NARRATOR",en:"By Monday, the girl they fired was sitting at the head of the table.",zh:"到了周一，被他们裁掉的女孩坐在了桌子的主位。",bm:"Menjelang Isnin, gadis yang mereka pecat duduk di kepala meja."}]},
+  {id:"moon", title:"Moonlit Courier", genre:"Fantasy", eps:76, year:2026, tags:["Fantasy","Adventure","Night Market"],
+   hook:"She delivers parcels between the living and the moon.",
+   syn:"Night-market courier Jia Xin takes one strange delivery: a sealed box addressed to the moon. Each stop on her route opens a door to a hidden street where spirits trade memories, and the box grows heavier with every secret she learns.",
+   epTitles:["The Sealed Box","Night Market","Memory Traders","Heavier","The Moon Gate","Last Delivery"],
+   cast:[{skin:"#dcae88",hair:"#1b1320",style:"pony",top:"#1d3b3a",accent:"#b8f0e0"},{skin:"#caa07e",hair:"#d8d0ff",style:"long",top:"#2c2450",accent:"#b8f0e0"}],
+   art:{sky:["#071a22","#0f3a44"],glow:"#b8f0e0",win:"#b8f0e0",win2:"#f2b33d",motif:"moon"},
+   lines:[
+    {s:"NARRATOR",en:"The night market closed at two. Her last delivery began at three.",zh:"夜市两点收摊。她最后一单，三点开始。",bm:"Pasar malam tutup pukul dua. Penghantaran terakhirnya bermula pukul tiga."},
+    {s:"JIA XIN",en:"No address. Just… 'To the Moon'?",zh:"没有地址。只写着……“寄往月亮”？",bm:"Tiada alamat. Hanya… 'Kepada Bulan'?"},
+    {s:"TRADER",en:"Careful. That box is heavier than it looks.",zh:"小心。那个箱子比看起来重。",bm:"Hati-hati. Kotak itu lebih berat daripada yang kelihatan."},
+    {s:"JIA XIN",en:"What's inside?",zh:"里面是什么？",bm:"Apa di dalamnya?"},
+    {s:"TRADER",en:"Every memory someone paid to forget.",zh:"每一个有人花钱想忘掉的记忆。",bm:"Setiap kenangan yang dibayar seseorang untuk dilupakan."},
+    {s:"NARRATOR",en:"Above the stalls, the moon opened like a gate.",zh:"摊位上方，月亮像一扇门一样打开了。",bm:"Di atas gerai, bulan terbuka seperti sebuah pintu."}]},
+  {id:"pearl", title:"Pearl of Penang", genre:"Historical", eps:60, year:2026, tags:["Historical","Mystery","Penang"],
+   hook:"A pearl necklace, a missing bride, and a house of secrets.",
+   syn:"In 1930s George Town, seamstress Lian is hired to mend a wedding gown and discovers a pearl necklace sewn into the hem — the same necklace worn by a bride who vanished a decade earlier. The household wants the gown finished. Lian wants the truth.",
+   epTitles:["The Hem","Ten Years Ago","The Vanished Bride","House of Pearls","The Seam","Truth in Thread"],
+   cast:[{skin:"#d6a27c",hair:"#1a1210",style:"bun",top:"#23405a",accent:"#f4e6d0"},{skin:"#c89570",hair:"#2a2018",style:"short",top:"#4a2a2a",accent:"#f4e6d0"}],
+   art:{sky:["#10202e","#274a5e"],glow:"#f4e6d0",win:"#f4e6d0",win2:"#e08a6a",motif:"shophouse"},
+   lines:[
+    {s:"NARRATOR",en:"The wedding gown arrived wrapped in silk, and heavier than it should be.",zh:"婚纱用丝绸包着送来，比应有的重量更沉。",bm:"Gaun pengantin itu tiba dibalut sutera, dan lebih berat daripada sepatutnya."},
+    {s:"LIAN",en:"There's something sewn into the hem.",zh:"裙摆里缝着什么东西。",bm:"Ada sesuatu dijahit di dalam kelimnya."},
+    {s:"MISTRESS",en:"Mend it. Ask nothing. Be paid well.",zh:"修补它。什么都别问。报酬丰厚。",bm:"Baiki sahaja. Jangan tanya apa-apa. Upahnya lumayan."},
+    {s:"LIAN",en:"These pearls… I saw them in a photograph. Ten years ago.",zh:"这些珍珠……我在一张照片里见过。十年前。",bm:"Mutiara ini… saya pernah melihatnya dalam gambar. Sepuluh tahun lalu."},
+    {s:"MISTRESS",en:"That bride is gone. Leave her there.",zh:"那位新娘已经不在了。别再提她。",bm:"Pengantin itu sudah tiada. Biarkan dia di sana."},
+    {s:"NARRATOR",en:"That night, Lian unpicked the first stitch.",zh:"那天夜里，Lian 拆开了第一针。",bm:"Malam itu, Lian membuka jahitan pertama."}]}
+];
+var GENRES = ["All","Sci-Fi","Historical","Workplace","Fantasy"];
+var PLANS = {
+  free:{name:"Free"},
+  starter:{name:"Starter", monthly:"RM 6.90", annual:"RM 69", sub:"Full catalogue on one phone",
+    feats:["Full catalogue","1080p playback","1 mobile device","Light ads between series","Multi-language subtitles"]},
+  plus:{name:"Plus", monthly:"RM 9.90", annual:"RM 99", sub:"Ad-free, early access, two devices", rec:true,
+    feats:["Ad-free full catalogue","1080p playback","2 devices","Early access","Offline downloads"]}
+};
+var EP_LEN = function(ep){ return ep === 1 ? 36 : (ep === 2 ? 31 : 30 + ((ep * 7) % 9)); };
+
+/* ---------------- state ---------------- */
+var KEY = "dramaai.demo.v1";
+var DEF = function(){ return {plan:"free", billing:"annual", adUnlocked:{}, saved:["lanterns"], liked:{}, progress:{orchard:{ep:2,t:6}, signal:{ep:1,t:3}}, lang:"en", speed:1, muted:true}; };
+var S = load();
+function load(){
+  try{ var r = localStorage.getItem(KEY); if(r){ var o = JSON.parse(r); var d = DEF(); for(var k in d){ if(!(k in o)) o[k]=d[k]; } return o; } }catch(e){}
+  return DEF();
+}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+function byId(id){ for(var i=0;i<SERIES.length;i++) if(SERIES[i].id===id) return SERIES[i]; return SERIES[0]; }
+function subscribed(){ return S.plan === "starter" || S.plan === "plus"; }
+function isLocked(sid, ep){ if(ep <= 5) return false; if(subscribed()) return false; var a = S.adUnlocked[sid] || []; return a.indexOf(ep) < 0; }
+function epTitle(sr, ep){ return sr.epTitles[(ep-1) % sr.epTitles.length]; }
+
+/* ---------------- art ---------------- */
+function esc(s){ return String(s).replace(/&/g,"&").replace(/</g,"<").replace(/"/g,"""); }
+function person(c, x, y, sc, mood){
+  var g = '<g transform="translate('+x+' '+y+') scale('+sc+')">';
+  // body
+  g += '<path d="M-46 150 Q-44 78 0 70 Q44 78 46 150 Z" fill="'+c.top+'"/>';
+  g += '<path d="M-10 72 L0 96 L10 72 Z" fill="'+c.accent+'"/>';
+  // neck + head
+  g += '<rect x="-9" y="52" width="18" height="24" fill="'+c.skin+'"/>';
+  if(c.style === "long") g += '<path d="M-34 10 Q-40 70 -36 120 L-18 118 Q-24 60 -20 20 Z M34 10 Q40 70 36 120 L18 118 Q24 60 20 20 Z" fill="'+c.hair+'"/>';
+  if(c.style === "pony") g += '<path d="M28 6 Q52 30 44 96 L30 92 Q36 40 22 16 Z" fill="'+c.hair+'"/>';
+  g += '<ellipse cx="0" cy="22" rx="27" ry="32" fill="'+c.skin+'"/>';
+  // hair
+  if(c.style === "tudung"){ g += '<path d="M-34 26 Q-38 -22 0 -22 Q38 -22 34 26 Q40 70 30 104 L-30 104 Q-40 70 -34 26 Z" fill="'+c.accent+'" opacity=".95"/><ellipse cx="0" cy="26" rx="24" ry="28" fill="'+c.skin+'"/>'; }
+  else if(c.style === "songkok"){ g += '<path d="M-27 4 Q-26 -12 0 -12 Q26 -12 27 4 Z" fill="'+c.hair+'"/><rect x="-28" y="0" width="56" height="12" rx="2" fill="#141414"/>'; }
+  else if(c.style === "bun"){ g += '<circle cx="0" cy="-16" r="11" fill="'+c.hair+'"/><path d="M-28 20 Q-30 -14 0 -14 Q30 -14 28 20 Q22 0 0 0 Q-22 0 -28 20 Z" fill="'+c.hair+'"/>'; }
+  else if(c.style === "bob"){ g += '<path d="M-30 30 Q-34 -16 0 -16 Q34 -16 30 30 L24 46 L22 8 Q0 -4 -22 8 L-24 46 Z" fill="'+c.hair+'"/>'; }
+  else { g += '<path d="M-28 18 Q-30 -14 0 -14 Q30 -14 28 18 Q20 2 0 4 Q-20 2 -28 18 Z" fill="'+c.hair+'"/>'; if(c.style==="short") g += '<rect x="-28" y="6" width="5" height="16" fill="'+c.hair+'"/><rect x="23" y="6" width="5" height="16" fill="'+c.hair+'"/>'; }
+  // face
+  g += '<ellipse cx="-10" cy="22" rx="5.5" ry="6.5" fill="#fff"/><ellipse cx="10" cy="22" rx="5.5" ry="6.5" fill="#fff"/>';
+  g += '<circle cx="-9" cy="23" r="3" fill="#1a1412"/><circle cx="11" cy="23" r="3" fill="#1a1412"/>';
+  g += '<path d="M-17 13 L-4 12 M4 12 L17 13" stroke="'+c.hair+'" stroke-width="2" stroke-linecap="round"/>';
+  g += '<path d="M0 26 L-2 34 L2 34" stroke="rgba(0,0,0,.25)" stroke-width="1.5" fill="none"/>';
+  if(mood === "smile") g += '<path d="M-8 41 Q0 48 8 41" stroke="#7a3b32" stroke-width="2.2" fill="none" stroke-linecap="round"/>';
+  else g += '<path d="M-7 43 L7 43" stroke="#7a3b32" stroke-width="2.2" stroke-linecap="round"/>';
+  g += '</g>';
+  return g;
+}
+var uid = 0;
+function posterSVG(sr, opts){
+  opts = opts || {};
+  var a = sr.art, id = "g" + (++uid), w = 270, h = 420;
+  var s = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="xMidYMid slice">';
+  s += '<defs><linearGradient id="'+id+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+a.sky[0]+'"/><stop offset="1" stop-color="'+a.sky[1]+'"/></linearGradient>';
+  s += '<linearGradient id="'+id+'f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".75"/></linearGradient></defs>';
+  s += '<rect width="'+w+'" height="'+h+'" fill="url(#'+id+')"/>';
+  var m = a.motif, i, j;
+  if(m === "rain"){
+    s += '<circle cx="200" cy="70" r="26" fill="'+a.glow+'" opacity=".35"/>';
+    var bx = [20,62,104,150,196,236], bw=[34,36,38,40,34,30], bh=[150,210,120,250,180,140];
+    for(i=0;i<bx.length;i++){ s += '<rect x="'+bx[i]+'" y="'+(300-bh[i])+'" width="'+bw[i]+'" height="'+(bh[i]+120)+'" fill="#0a1a2c" opacity=".85"/>';
+      for(j=0;j<Math.floor(bh[i]/26);j++){ s += '<rect x="'+(bx[i]+8)+'" y="'+(312-bh[i]+j*26)+'" width="6" height="9" fill="'+(j%2?a.win2:a.win)+'" opacity=".8"/>'; s += '<rect x="'+(bx[i]+22)+'" y="'+(312-bh[i]+j*26)+'" width="6" height="9" fill="'+a.win+'" opacity=".55"/>'; } }
+    s += '<rect x="128" y="30" width="8" height="60" fill="#0a1a2c"/><rect x="129" y="60" width="6" height="6" fill="#e23b4a"/>';
+    for(i=0;i<26;i++){ var rx=(i*53)%w, ry=(i*97)%300; s += '<line x1="'+rx+'" y1="'+ry+'" x2="'+(rx-6)+'" y2="'+(ry+22)+'" stroke="#bfe3ff" stroke-width="1.2" opacity=".35"/>'; }
+  } else if(m === "lanterns"){
+    s += '<path d="M0 60 Q135 110 270 60" stroke="#000" stroke-opacity=".4" fill="none" stroke-width="2"/>';
+    for(i=0;i<4;i++){ var lx=45+i*60, ly=86+Math.sin(i)*6; s += '<line x1="'+lx+'" y1="'+(66+i*4)+'" x2="'+lx+'" y2="'+(ly-18)+'" stroke="#000" stroke-opacity=".4"/><ellipse cx="'+lx+'" cy="'+ly+'" rx="15" ry="20" fill="'+a.glow+'"/><ellipse cx="'+lx+'" cy="'+ly+'" rx="24" ry="28" fill="'+a.glow+'" opacity=".15"/><rect x="'+(lx-5)+'" y="'+(ly+20)+'" width="10" height="6" fill="#7a1f1f"/>'; }
+    for(i=0;i<18;i++){ s += '<circle cx="'+((i*71)%w)+'" cy="'+(150+(i*37)%160)+'" r="1.6" fill="#fff" opacity=".5"/>'; }
+  } else if(m === "orchard"){
+    s += '<circle cx="70" cy="80" r="30" fill="'+a.glow+'" opacity=".35"/>';
+    s += '<path d="M0 250 Q70 200 140 240 T270 220 L270 420 L0 420 Z" fill="#1d2a16" opacity=".8"/>';
+    s += '<path d="M150 420 L200 120 L270 90 L270 420 Z" fill="#120b07" opacity=".7"/>';
+    for(i=0;i<5;i++){ s += '<ellipse cx="'+(30+i*50)+'" cy="'+(300+(i%2)*20)+'" rx="26" ry="34" fill="#2f4a22" opacity=".8"/>'; }
+    for(i=0;i<14;i++){ var dx=(i*41)%w; s += '<line x1="'+dx+'" y1="'+((i*67)%200)+'" x2="'+(dx-4)+'" y2="'+(((i*67)%200)+18)+'" stroke="#fff" stroke-width="1" opacity=".25"/>'; }
+  } else if(m === "office"){
+    for(i=0;i<4;i++){ s += '<rect x="'+(18+i*64)+'" y="40" width="50" height="300" fill="#0e1a2e" stroke="#2a3e60" stroke-width="1"/>';
+      for(j=0;j<9;j++){ s += '<rect x="'+(24+i*64)+'" y="'+(50+j*32)+'" width="38" height="22" fill="'+( (i+j)%3===0 ? a.win2 : a.win)+'" opacity="'+(.25+((i*j)%4)*.12)+'"/>'; } }
+    s += '<rect x="0" y="330" width="270" height="90" fill="#070c16"/>';
+  } else if(m === "moon"){
+    s += '<circle cx="190" cy="80" r="44" fill="'+a.glow+'" opacity=".9"/><circle cx="206" cy="70" r="40" fill="'+a.sky[0]+'" opacity=".55"/>';
+    for(i=0;i<6;i++){ s += '<rect x="'+(i*48)+'" y="'+(250-(i%2)*20)+'" width="40" height="170" fill="#06141a" opacity=".85"/>'; s += '<path d="M'+(i*48-4)+' '+(250-(i%2)*20)+' L'+(i*48+20)+' '+(232-(i%2)*20)+' L'+(i*48+44)+' '+(250-(i%2)*20)+' Z" fill="'+a.win2+'" opacity=".7"/>'; }
+    for(i=0;i<5;i++){ s += '<circle cx="'+(26+i*54)+'" cy="300" r="7" fill="'+a.win2+'" opacity=".85"/>'; }
+  } else if(m === "shophouse"){
+    for(i=0;i<3;i++){ var sx=i*92; s += '<rect x="'+sx+'" y="150" width="88" height="270" fill="'+["#d9c7a8","#b9d0c8","#e0b9a8"][i]+'" opacity=".55"/>';
+      s += '<path d="M'+(sx-2)+' 150 L'+(sx+44)+' 124 L'+(sx+90)+' 150 Z" fill="#5a2a22" opacity=".8"/>';
+      for(j=0;j<2;j++){ s += '<rect x="'+(sx+14+j*36)+'" y="176" width="24" height="40" rx="12" fill="#1a2a36" opacity=".8"/>'; s += '<rect x="'+(sx+14+j*36)+'" y="240" width="24" height="40" rx="12" fill="#1a2a36" opacity=".8"/>'; } }
+    for(i=0;i<7;i++){ s += '<circle cx="'+(135-42+i*14)+'" cy="'+(330+Math.sin(i/6*Math.PI)*-10)+'" r="5" fill="'+a.glow+'"/>'; }
+  }
+  // character
+  var c0 = sr.cast[0];
+  s += person(c0, 135, opts.hero ? 78 : 200, opts.hero ? 1.15 : 1.0, m === "orchard" || m === "shophouse" ? "smile" : "");
+  s += '<rect y="250" width="'+w+'" height="'+(h-250)+'" fill="url(#'+id+'f)"/>';
+  if(!opts.noText){
+    s += '<text x="14" y="26" font-family="sans-serif" font-size="10" letter-spacing="2" fill="'+a.glow+'" font-weight="700">AI ORIGINAL</text>';
+    s += '<text x="14" y="'+(h-34)+'" font-family="Georgia,serif" font-size="22" font-weight="700" fill="#fff">'+esc(sr.title)+'</text>';
+    s += '<text x="14" y="'+(h-16)+'" font-family="sans-serif" font-size="11" fill="'+'#e2bf86'+'">'+esc(sr.genre)+' · '+sr.eps+' eps</text>';
+  }
+  s += '</svg>';
+  return s;
+}
+
+/* ---------------- DOM helpers ---------------- */
+var $ = function(id){ return document.getElementById(id); };
+var app = $("app");
+var toastT;
+function toast(msg){ var t = $("toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(function(){ t.classList.remove("on"); }, 1800); }
+function fmt(t){ t = Math.max(0, Math.floor(t)); var m = Math.floor(t/60), s = t%60; return m + ":" + (s<10?"0":"") + s; }
+
+/* ---------------- navigation ---------------- */
+var tab = "home", filter = "All";
+function setTab(t){
+  if(t === "foryou"){ openPlayer(fySeries || "signal", (S.progress[fySeries||"signal"]||{}).ep || 1, "foryou"); return; }
+  closePlayer(true);
+  tab = t;
+  ["home","list","plans"].forEach(function(v){ $("v-"+v).classList.toggle("on", v===t); });
+  Array.prototype.forEach.call($("tabs").children, function(b){ b.classList.toggle("on", b.dataset.t===t); });
+  if(t === "list") renderList();
+  if(t === "plans") renderPlans();
+}
+$("tabs").addEventListener("click", function(e){ var b = e.target.closest("button"); if(b) setTab(b.dataset.t); });
+
+/* ---------------- home ---------------- */
+function renderHome(){
+  var h = byId("signal");
+  $("hero").innerHTML = posterSVG(h, {noText:true, hero:true}) +
+    '<div class="shade"></div><div class="hero-k" style="color:'+h.art.glow+'">AI ORIGINAL</div><div class="copy">' +
+    '<div class="meta">'+esc(h.genre)+' · '+h.eps+' Episodes</div><h2>'+esc(h.title)+'</h2><p>'+esc(h.hook)+'</p>' +
+    '<div class="row"><button class="btn red" data-act="watch" data-id="signal">Watch Ep. 1</button>' +
+    '<button class="btn" data-act="save" data-id="signal">'+(S.saved.indexOf("signal")>=0?"✓ Saved":"My List")+'</button>' +
+    '<button class="btn" data-act="details" data-id="signal">Details</button></div></div>';
+  $("chips").innerHTML = GENRES.map(function(g){ return '<button class="chip'+(g===filter?" on":"")+'" data-g="'+g+'">'+g+'</button>'; }).join("");
+  var list = SERIES.filter(function(s){ return filter==="All" || s.genre===filter; });
+  $("trendTitle").textContent = filter==="All" ? "Trending Now" : filter + " Originals";
+  $("grid").innerHTML = list.map(cardHTML).join("");
+  $("rail").innerHTML = SERIES.slice().reverse().map(cardHTML).join("");
+}
+function cardHTML(s){ return '<button class="card" data-act="details" data-id="'+s.id+'" aria-label="'+esc(s.title)+'">'+posterSVG(s)+'</button>'; }
+$("chips").addEventListener("click", function(e){ var b = e.target.closest(".chip"); if(!b) return; filter = b.dataset.g; renderHome(); });
+document.addEventListener("click", function(e){
+  var b = e.target.closest("[data-act]"); if(!b) return;
+  var id = b.dataset.id, act = b.dataset.act;
+  if(act === "details") openDrawer(id);
+  else if(act === "watch"){ closeSheets(); tryPlay(id, +(b.dataset.ep||1)); }
+  else if(act === "save"){ toggleSave(id); }
+  else if(act === "resume"){ closeSheets(); var p = S.progress[id] || {ep:1}; tryPlay(id, p.ep); }
+});
+function toggleSave(id){
+  var i = S.saved.indexOf(id);
+  if(i >= 0){ S.saved.splice(i,1); toast("Removed from My List"); } else { S.saved.push(id); toast("Added to My List"); }
+  save(); renderHome(); renderList(); refreshSide();
+  if($("drawer").classList.contains("on") && drawerId === id) openDrawer(id);
+}
+
+/* ---------------- my list ---------------- */
+function renderList(){
+  var ids = Object.keys(S.progress);
+  ids.sort(function(a,b){ return (a==="orchard"?-1:0) - (b==="orchard"?-1:0); });
+  $("cont").innerHTML = ids.length ? ids.map(function(id){
+    var s = byId(id), p = S.progress[id];
+    var pct = Math.min(100, Math.round(((p.ep-1) + (p.t||0)/EP_LEN(p.ep)) / s.eps * 100) + 2);
+    return '<button class="li" data-act="resume" data-id="'+id+'"><span class="th">'+posterSVG(s)+'</span><span style="flex:1"><b>'+esc(s.title)+'</b><span>Resume Ep. '+p.ep+'</span><span class="bar"><i style="width:'+pct+'%"></i></span></span></button>';
+  }).join("") : '<div class="empty" style="padding:0">Nothing yet. Start an episode and it will show up here.</div>';
+  $("saved").innerHTML = S.saved.length ? S.saved.map(function(id){ return cardHTML(byId(id)); }).join("") : '';
+  if(!S.saved.length) $("saved").insertAdjacentHTML("afterend", "");
+}
+
+/* ---------------- drawer ---------------- */
+var drawerId = null;
+function openDrawer(id){
+  drawerId = id;
+  var s = byId(id), saved = S.saved.indexOf(id) >= 0;
+  var cur = (S.progress[id]||{}).ep || 1;
+  var html = '<div class="grab"></div><div class="dhead"><div class="dposter">'+posterSVG(s)+'</div><div style="flex:1">' +
+    '<div class="meta">'+esc(s.genre)+' · 16+ · '+s.year+'</div><h3>'+esc(s.title)+'</h3><div class="eps">'+s.eps+' episodes</div>' +
+    '<div class="tags">'+s.tags.map(function(t){ return '<span class="tag">'+esc(t)+'</span>'; }).join("")+'</div></div></div>' +
+    '<p class="syn">'+esc(s.syn)+'</p>' +
+    '<div class="row"><button class="btn red" data-act="watch" data-id="'+id+'" data-ep="1">Watch Ep. 1</button><button class="btn" data-act="save" data-id="'+id+'">'+(saved?"✓ In My List":"My List")+'</button></div>' +
+    '<div class="epgrid">';
+  for(var e=1;e<=s.eps;e++){
+    var lk = isLocked(id, e);
+    html += '<button class="ep'+(e===cur?" cur":"")+(lk?" locked":"")+'" data-act="watch" data-id="'+id+'" data-ep="'+e+'" aria-label="Episode '+e+(lk?" locked":"")+'">' +
+      (lk ? '<span class="lk">🔒</span>' : '') + '<span>'+e+'</span>' + (lk ? '' : '<small>Free</small>') + '</button>';
+  }
+  html += '</div>';
+  $("drawer").innerHTML = html;
+  $("drawer").classList.add("on"); $("scrim").classList.add("on");
+}
+function closeSheets(){ $("drawer").classList.remove("on"); $("paywall").classList.remove("on"); $("scrim").classList.remove("on"); }
+$("scrim").addEventListener("click", function(){ if(adPending) return; closeSheets(); });
+
+/* ---------------- paywall ---------------- */
+var pendingPlay = null, adPending = null, returnTo = null;
+function tryPlay(id, ep, from){
+  if(isLocked(id, ep)){ pendingPlay = {id:id, ep:ep}; openPaywall(id, ep); return; }
+  openPlayer(id, ep, from);
+}
+function openPaywall(id, ep){
+  var s = byId(id);
+  $("paywall").innerHTML = '<div class="grab"></div><div class="meta">Locked Episode</div>' +
+    '<h3 class="pt">'+esc(s.title)+' · Ep. '+ep+'</h3>' +
+    '<p class="pdesc">Free includes the first 5 episodes of every series. Unlock this episode with a plan, or watch a 5-second demo ad.</p>' +
+    '<div class="stack"><button class="btn red block" id="pwAd">Watch 5-Second Demo Ad to Unlock Ep. '+ep+'</button>' +
+    '<button class="btn gold block" id="pwPlans">See plans from RM 6.90</button>' +
+    '<button class="btn ghost block" id="pwClose">Not now</button></div>';
+  $("drawer").classList.remove("on");
+  $("paywall").classList.add("on"); $("scrim").classList.add("on");
+  $("pwAd").onclick = function(){ startAd(id, ep); };
+  $("pwPlans").onclick = function(){ closeSheets(); if(playerOpen) closePlayer(true); setTab("plans"); };
+  $("pwClose").onclick = function(){ closeSheets(); pendingPlay = null; };
+}
+var adTimer = null;
+function startAd(id, ep){
+  adPending = {id:id, ep:ep};
+  $("paywall").classList.remove("on");
+  var n = 5;
+  $("adCount").textContent = n;
+  $("adStatus").textContent = "Unlocking Episode " + ep + " in " + n + "s";
+  $("ad").classList.add("on");
+  clearInterval(adTimer);
+  adTimer = setInterval(function(){
+    n--;
+    if(n > 0){ $("adCount").textContent = n; $("adStatus").textContent = "Unlocking Episode " + ep + " in " + n + "s"; return; }
+    clearInterval(adTimer); adTimer = null;
+    $("ad").classList.remove("on");
+    var a = S.adUnlocked[id] || (S.adUnlocked[id] = []);
+    if(a.indexOf(ep) < 0) a.push(ep);
+    save();
+    adPending = null;
+    closeSheets();
+    toast("Episode " + ep + " unlocked");
+    openPlayer(id, ep);
+  }, 1000);
+}
+$("adCancel").onclick = function(){ clearInterval(adTimer); adTimer = null; $("ad").classList.remove("on"); if(adPending){ var p = adPending; adPending = null; openPaywall(p.id, p.ep); } };
+
+/* ---------------- player ---------------- */
+var playerOpen = false, fySeries = "signal", playerFrom = "home";
+var P = {id:"signal", ep:1, t:0, dur:36, playing:false, last:0};
+var cv = $("cv"), cx = cv.getContext("2d");
+
+function openPlayer(id, ep, from){
+  var s = byId(id);
+  if(from) playerFrom = from;
+  if(!playerOpen) returnTo = tab;
+  P.id = id; P.ep = ep; P.dur = EP_LEN(ep);
+  var pr = S.progress[id];
+  P.t = (pr && pr.ep === ep && pr.t && pr.t < P.dur - 2) ? pr.t : 0;
+  playerOpen = true;
+  app.classList.add("playing");
+  $("player").classList.add("on");
+  Array.prototype.forEach.call($("tabs").children, function(b){ b.classList.toggle("on", b.dataset.t === (playerFrom==="foryou" ? "foryou" : tab)); });
+  $("pTitle").textContent = s.title;
+  $("pEp").textContent = "Ep. " + ep + " · " + epTitle(s, ep);
+  $("intro").innerHTML = '<div class="k">DRAMA.AI · AI ORIGINAL</div><h2>'+esc(s.title)+'</h2><div class="e">Episode '+ep+' · '+esc(epTitle(s, ep))+'</div>';
+  $("tDur").textContent = fmt(P.dur);
+  resizeCanvas();
+  refreshSide(); refreshLang(); refreshSpeed();
+  setPlaying(true);
+  S.progress[id] = {ep:ep, t:P.t}; save();
+  setTimeout(function(){ $("swipeHint").style.opacity = 0; }, 3500);
+}
+function closePlayer(silent){
+  if(!playerOpen) return;
+  recordProgress();
+  playerOpen = false; setPlaying(false);
+  app.classList.remove("playing");
+  $("player").classList.remove("on");
+  if(!silent){
+    var back = returnTo && returnTo !== "foryou" ? returnTo : "home";
+    tab = back;
+    ["home","list","plans"].forEach(function(v){ $("v-"+v).classList.toggle("on", v===back); });
+    Array.prototype.forEach.call($("tabs").children, function(b){ b.classList.toggle("on", b.dataset.t===back); });
+    if(back === "list") renderList();
+  }
+}
+function recordProgress(){ if(!P.id) return; S.progress[P.id] = {ep:P.ep, t:Math.floor(P.t)}; save(); }
+function setPlaying(v){ P.playing = v; P.last = performance.now(); $("playBtn").textContent = v ? "Pause" : "Play"; $("tState").textContent = v ? "Playing" : "Paused"; $("pausedIc").classList.toggle("on", !v && playerOpen); }
+
+function goEp(delta){
+  var s = byId(P.id), target = P.ep + delta;
+  if(target < 1){ toast("You're on Episode 1"); return; }
+  if(target > s.eps){
+    // next series in For You feed
+    var idx = SERIES.indexOf(s), nx = SERIES[(idx+1) % SERIES.length];
+    fySeries = nx.id; toast("Next up: " + nx.title); recordProgress(); openPlayer(nx.id, 1); return;
+  }
+  recordProgress();
+  if(isLocked(P.id, target)){ setPlaying(false); pendingPlay = {id:P.id, ep:target}; openPaywall(P.id, target); return; }
+  openPlayer(P.id, target);
+}
+$("prevBtn").onclick = function(){ goEp(-1); };
+$("nextBtn").onclick = function(){ goEp(1); };
+$("playBtn").onclick = function(){ setPlaying(!P.playing); };
+$("pBack").onclick = function(){ closePlayer(false); };
+$("pMenu").onclick = function(){ setPlaying(false); openDrawer(P.id); };
+$("player").addEventListener("click", function(e){
+  if(e.target.closest("button") || e.target.closest(".scrub") || e.target.closest(".pbottom")) return;
+  setPlaying(!P.playing);
+});
+// swipe up/down
+var touchY = null, touchX = null;
+$("player").addEventListener("touchstart", function(e){ if(e.target.closest("button") || e.target.closest(".scrub")) { touchY=null; return; } touchY = e.touches[0].clientY; touchX = e.touches[0].clientX; }, {passive:true});
+$("player").addEventListener("touchend", function(e){ if(touchY===null) return; var dy = e.changedTouches[0].clientY - touchY, dx = e.changedTouches[0].clientX - touchX; touchY = null; if(Math.abs(dy) > 70 && Math.abs(dy) > Math.abs(dx)*1.4){ goEp(dy < 0 ? 1 : -1); } }, {passive:true});
+var wheelLock = 0;
+$("player").addEventListener("wheel", function(e){ var now = Date.now(); if(now - wheelLock < 700) return; if(Math.abs(e.deltaY) < 30) return; wheelLock = now; goEp(e.deltaY > 0 ? 1 : -1); }, {passive:true});
+
+function refreshSide(){
+  var key = P.id + ":" + P.ep;
+  var liked = !!S.liked[key];
+  $("likeBtn").classList.toggle("on", liked); $("likeBtn").querySelector(".ic").textContent = liked ? "♥" : "♡";
+  var saved = S.saved.indexOf(P.id) >= 0;
+  $("saveBtn").classList.toggle("on", saved); $("saveBtn").classList.toggle("save", saved); $("saveBtn").querySelector(".ic").textContent = saved ? "★" : "☆";
+  $("muteBtn").querySelector(".ic").textContent = S.muted ? "Mute" : "Sound";
+  $("muteBtn").querySelector("span:last-child").textContent = S.muted ? "Sound" : "On";
+}
+$("likeBtn").onclick = function(){ var key = P.id + ":" + P.ep; S.liked[key] = !S.liked[key]; save(); refreshSide(); };
+$("saveBtn").onclick = function(){ toggleSave(P.id); };
+$("muteBtn").onclick = function(){ S.muted = !S.muted; save(); refreshSide(); toast(S.muted ? "Sound off (demo scenes are silent)" : "Sound on (demo scenes are silent)"); };
+
+function refreshLang(){ Array.prototype.forEach.call(document.querySelectorAll(".pill.lang"), function(b){ b.classList.toggle("on", b.dataset.l === S.lang); }); }
+function refreshSpeed(){ Array.prototype.forEach.call(document.querySelectorAll(".pill.spd"), function(b){ b.classList.toggle("on", parseFloat(b.dataset.s) === S.speed); }); }
+Array.prototype.forEach.call(document.querySelectorAll(".pill.lang"), function(b){ b.onclick = function(){ S.lang = b.dataset.l; save(); refreshLang(); updateSubs(); }; });
+Array.prototype.forEach.call(document.querySelectorAll(".pill.spd"), function(b){ b.onclick = function(){ S.speed = parseFloat(b.dataset.s); save(); refreshSpeed(); }; });
+
+// scrubber
+var scrub = $("scrub"), scrubbing = false;
+function scrubTo(clientX){ var r = scrub.getBoundingClientRect(); var f = Math.min(1, Math.max(0, (clientX - r.left) / r.width)); P.t = f * P.dur; updateHUD(); }
+scrub.addEventListener("pointerdown", function(e){ scrubbing = true; scrub.setPointerCapture(e.pointerId); scrubTo(e.clientX); });
+scrub.addEventListener("pointermove", function(e){ if(scrubbing) scrubTo(e.clientX); });
+scrub.addEventListener("pointerup", function(){ scrubbing = false; recordProgress(); });
+scrub.addEventListener("pointercancel", function(){ scrubbing = false; });
+
+function beatIndex(){ var s = byId(P.id); var n = s.lines.length; var f = P.dur / n; return Math.max(0, Math.min(n-1, Math.floor(P.t / f))); }
+function updateSubs(){
+  var s = byId(P.id), b = s.lines[beatIndex()];
+  $("spk").textContent = b.s;
+  var sub = $("sub");
+  sub.textContent = b[S.lang] || b.en;
+  sub.classList.toggle("zh", S.lang === "zh");
+  var introOn = P.t < 2.6;
+  $("intro").style.opacity = introOn ? String(1 - Math.max(0, P.t - 1.8)/0.8) : "0";
+}
+function updateHUD(){
+  var f = P.dur ? P.t / P.dur : 0;
+  $("fill").style.width = (f*100) + "%";
+  $("knob").style.left = (f*100) + "%";
+  $("tCur").textContent = fmt(P.t);
+  updateSubs();
+}
+
+/* canvas scene */
+var CW = 0, CH = 0, DPR = 1;
+function resizeCanvas(){
+  var r = $("player").getBoundingClientRect();
+  DPR = Math.min(2, window.devicePixelRatio || 1);
+  CW = Math.max(1, Math.round(r.width)); CH = Math.max(1, Math.round(r.height));
+  cv.width = CW * DPR; cv.height = CH * DPR;
+}
+window.addEventListener("resize", function(){ if(playerOpen) resizeCanvas(); });
+
+function hexA(hex, a){ var n = parseInt(hex.slice(1), 16); return "rgba(" + (n>>16) + "," + ((n>>8)&255) + "," + (n&255) + "," + a + ")"; }
+function drawScene(now){
+  var s = byId(P.id), a = s.art, t = now / 1000;
+  cx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  var g = cx.createLinearGradient(0, 0, 0, CH);
+  g.addColorStop(0, a.sky[0]); g.addColorStop(1, a.sky[1]);
+  cx.fillStyle = g; cx.fillRect(0, 0, CW, CH);
+  var beat = beatIndex();
+  var scene = beat % 3; // vary composition per beat
+  var horizon = CH * 0.62;
+  var m = a.motif;
+  // moon / glow
+  cx.fillStyle = hexA(a.glow, .28); cx.beginPath(); cx.arc(CW*(scene===1?.25:.76), CH*.16, CW*.11, 0, Math.PI*2); cx.fill();
+  cx.fillStyle = hexA(a.glow, .55); cx.beginPath(); cx.arc(CW*(scene===1?.25:.76), CH*.16, CW*.075, 0, Math.PI*2); cx.fill();
+
+  if(m === "lanterns" || m === "moon"){
+    for(var i=0;i<5;i++){
+      var lx = CW*(0.1 + i*0.2), sw = Math.sin(t*1.2 + i) * 6, ly = CH*(0.2 + (i%2)*0.05);
+      cx.strokeStyle = "rgba(0,0,0,.35)"; cx.beginPath(); cx.moveTo(lx, 0); cx.lineTo(lx+sw, ly-22); cx.stroke();
+      cx.fillStyle = hexA(a.win2, .18); cx.beginPath(); cx.ellipse(lx+sw, ly, 30, 38, 0, 0, Math.PI*2); cx.fill();
+      cx.fillStyle = a.win; cx.beginPath(); cx.ellipse(lx+sw, ly, 17, 23, 0, 0, Math.PI*2); cx.fill();
+    }
+  }
+  // skyline / background
+  var cols = 7;
+  for(var b=0;b<cols;b++){
+    var bw = CW/cols + 2, bh = CH * (0.18 + ((b*37 + P.ep*11) % 17)/60);
+    var bx = b*CW/cols - 1, by = horizon - bh + CH*0.08;
+    cx.fillStyle = hexA("#000000", .38); cx.fillRect(bx, by, bw, CH - by);
+    var rows = Math.floor(bh / 22);
+    for(var r=0;r<rows;r++){
+      for(var c=0;c<2;c++){
+        var flick = 0.45 + 0.35*Math.sin(t*0.7 + b*1.7 + r*0.9 + c);
+        cx.fillStyle = hexA((b+r+c)%3===0 ? a.win2 : a.win, flick * 0.8);
+        cx.fillRect(bx + 8 + c*(bw/2.2), by + 10 + r*22, 6, 9);
+      }
+    }
+  }
+  // unfinished tower for Signal Lost
+  if(m === "rain"){
+    var tx = CW*0.5;
+    cx.fillStyle = "rgba(5,12,22,.75)"; cx.fillRect(tx-16, CH*0.12, 32, horizon - CH*0.12 + CH*0.08);
+    cx.strokeStyle = hexA(a.win, .35 + .25*Math.sin(t*3)); cx.lineWidth = 1.5;
+    for(var k=0;k<6;k++){ var yy = CH*0.14 + k*26; cx.beginPath(); cx.moveTo(tx-16, yy); cx.lineTo(tx+16, yy+18); cx.moveTo(tx+16, yy); cx.lineTo(tx-16, yy+18); cx.stroke(); }
+    cx.fillStyle = Math.sin(t*4) > 0 ? "#ff3b4e" : "#5a1a22"; cx.beginPath(); cx.arc(tx, CH*0.12, 3.5, 0, Math.PI*2); cx.fill();
+  }
+  // ground
+  cx.fillStyle = "rgba(0,0,0,.45)"; cx.fillRect(0, horizon + CH*0.08, CW, CH);
+  cx.fillStyle = hexA(a.glow, .08); cx.fillRect(0, horizon + CH*0.08, CW, 3);
+
+  // characters (drawn with the SVG person via Path? simpler: canvas shapes)
+  var drift = Math.sin(t*0.8) * 3;
+  var zoom = scene === 2 ? 1.18 : 1;
+  var baseY = horizon - CH*0.12 + drift;
+  if(scene === 1){
+    drawPerson(s.cast[beat % 2], CW*0.5, baseY - 20, 1.55*zoom, t, beat);
+  } else {
+    drawPerson(s.cast[0], CW*0.33, baseY, 1.35*zoom, t, beat);
+    drawPerson(s.cast[1], CW*0.66, baseY + 4, 1.3*zoom, t + 1.3, beat + 1);
+  }
+  // weather
+  if(m === "rain" || m === "orchard"){
+    cx.strokeStyle = "rgba(200,225,255,.32)"; cx.lineWidth = 1.2;
+    for(var d=0; d<70; d++){
+      var rx = (d*97.3) % CW, ry = ((d*53.7) + t*520) % CH;
+      cx.beginPath(); cx.moveTo(rx, ry); cx.lineTo(rx - 5, ry + 18); cx.stroke();
+    }
+  } else {
+    for(var p=0;p<26;p++){
+      var px = (p*131.7 + Math.sin(t*.5+p)*12) % CW, py = (p*71.3 - t*14) % CH; if(py < 0) py += CH;
+      cx.fillStyle = hexA(a.glow, .25 + .25*Math.sin(t+p)); cx.beginPath(); cx.arc(px, py, 1.8, 0, Math.PI*2); cx.fill();
+    }
+  }
+  // vignette
+  var vg = cx.createRadialGradient(CW/2, CH/2, CW*.3, CW/2, CH/2, CH*.75);
+  vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, "rgba(0,0,0,.45)");
+  cx.fillStyle = vg; cx.fillRect(0, 0, CW, CH);
+}
+function drawPerson(c, x, y, sc, t, beat){
+  cx.save(); cx.translate(x, y); cx.scale(sc, sc);
+  var breathe = Math.sin(t*1.6) * 1.2;
+  // body
+  cx.fillStyle = c.top; cx.beginPath(); cx.moveTo(-50, 170); cx.quadraticCurveTo(-48, 80, 0, 72); cx.quadraticCurveTo(48, 80, 50, 170); cx.closePath(); cx.fill();
+  cx.fillStyle = c.accent; cx.beginPath(); cx.moveTo(-11, 74); cx.lineTo(0, 100); cx.lineTo(11, 74); cx.closePath(); cx.fill();
+  cx.translate(0, breathe);
+  cx.fillStyle = c.skin; cx.fillRect(-9, 52, 18, 24);
+  if(c.style === "long"){ cx.fillStyle = c.hair; cx.beginPath(); cx.moveTo(-34, 10); cx.quadraticCurveTo(-42, 70, -36, 124); cx.lineTo(-18, 120); cx.quadraticCurveTo(-24, 60, -20, 20); cx.closePath(); cx.fill();
+    cx.beginPath(); cx.moveTo(34, 10); cx.quadraticCurveTo(42, 70, 36, 124); cx.lineTo(18, 120); cx.quadraticCurveTo(24, 60, 20, 20); cx.closePath(); cx.fill(); }
+  if(c.style === "pony"){ cx.fillStyle = c.hair; cx.beginPath(); cx.moveTo(28, 6); cx.quadraticCurveTo(54, 30, 44, 98); cx.lineTo(30, 94); cx.quadraticCurveTo(36, 40, 22, 16); cx.closePath(); cx.fill(); }
+  cx.fillStyle = c.skin; cx.beginPath(); cx.ellipse(0, 22, 27, 32, 0, 0, Math.PI*2); cx.fill();
+  cx.fillStyle = c.hair;
+  if(c.style === "tudung"){ cx.fillStyle = c.accent; cx.beginPath(); cx.moveTo(-34, 26); cx.quadraticCurveTo(-38, -22, 0, -22); cx.quadraticCurveTo(38, -22, 34, 26); cx.quadraticCurveTo(40, 70, 30, 104); cx.lineTo(-30, 104); cx.quadraticCurveTo(-40, 70, -34, 26); cx.fill();
+    cx.fillStyle = c.skin; cx.beginPath(); cx.ellipse(0, 26, 24, 28, 0, 0, Math.PI*2); cx.fill(); }
+  else if(c.style === "songkok"){ cx.fillStyle = c.hair; cx.beginPath(); cx.moveTo(-27, 4); cx.quadraticCurveTo(-26, -12, 0, -12); cx.quadraticCurveTo(26, -12, 27, 4); cx.fill(); cx.fillStyle = "#141414"; cx.fillRect(-28, 0, 56, 12); }
+  else if(c.style === "bun"){ cx.beginPath(); cx.arc(0, -16, 11, 0, Math.PI*2); cx.fill(); cx.beginPath(); cx.moveTo(-28, 20); cx.quadraticCurveTo(-30, -14, 0, -14); cx.quadraticCurveTo(30, -14, 28, 20); cx.quadraticCurveTo(22, 0, 0, 0); cx.quadraticCurveTo(-22, 0, -28, 20); cx.fill(); }
+  else if(c.style === "bob"){ cx.beginPath(); cx.moveTo(-30, 30); cx.quadraticCurveTo(-34, -16, 0, -16); cx.quadraticCurveTo(34, -16, 30, 30); cx.lineTo(24, 46); cx.lineTo(22, 8); cx.quadraticCurveTo(0, -4, -22, 8); cx.lineTo(-24, 46); cx.closePath(); cx.fill(); }
+  else { cx.beginPath(); cx.moveTo(-28, 18); cx.quadraticCurveTo(-30, -14, 0, -14); cx.quadraticCurveTo(30, -14, 28, 18); cx.quadraticCurveTo(20, 2, 0, 4); cx.quadraticCurveTo(-20, 2, -28, 18); cx.fill(); }
+  // eyes with blink
+  var blink = (Math.sin(t*0.9 + x) > 0.985);
+  if(blink){ cx.strokeStyle = "#1a1412"; cx.lineWidth = 2; cx.beginPath(); cx.moveTo(-15, 22); cx.lineTo(-5, 22); cx.moveTo(5, 22); cx.lineTo(15, 22); cx.stroke(); }
+  else {
+    cx.fillStyle = "#fff"; cx.beginPath(); cx.ellipse(-10, 22, 5.5, 6.5, 0, 0, Math.PI*2); cx.fill(); cx.beginPath(); cx.ellipse(10, 22, 5.5, 6.5, 0, 0, Math.PI*2); cx.fill();
+    var look = Math.sin(t*0.5 + beat) * 1.5;
+    cx.fillStyle = "#1a1412"; cx.beginPath(); cx.arc(-9 + look, 23, 3, 0, Math.PI*2); cx.fill(); cx.beginPath(); cx.arc(11 + look, 23, 3, 0, Math.PI*2); cx.fill();
+  }
+  cx.strokeStyle = c.hair; cx.lineWidth = 2; cx.lineCap = "round"; cx.beginPath(); cx.moveTo(-17, 13); cx.lineTo(-4, 12); cx.moveTo(4, 12); cx.lineTo(17, 13); cx.stroke();
+  // mouth: slight talk motion while playing
+  var talk = P.playing ? Math.abs(Math.sin(t*9 + beat)) * 3 : 0;
+  cx.strokeStyle = "#7a3b32"; cx.lineWidth = 2.2; cx.beginPath();
+  if(talk > 1.2){ cx.fillStyle = "#5a2622"; cx.ellipse(0, 43, 6, talk, 0, 0, Math.PI*2); cx.fill(); }
+  else { cx.moveTo(-7, 43); cx.lineTo(7, 43); cx.stroke(); }
+  cx.restore();
+}
+
+var lastSave = 0;
+function loop(now){
+  try{
+  if(playerOpen){
+    var dt = Math.max(0, Math.min(0.1, (now - P.last) / 1000)); P.last = now;
+    if(P.playing && !scrubbing && !$("ad").classList.contains("on")){
+      P.t += dt * S.speed;
+      if(P.t >= P.dur){
+        P.t = P.dur;
+        setPlaying(false);
+        var s = byId(P.id);
+        if(P.ep < s.eps){ setTimeout(function(){ if(playerOpen && !P.playing && P.t >= P.dur) goEp(1); }, 600); }
+      }
+      if(now - lastSave > 2000){ lastSave = now; recordProgress(); }
+    }
+    drawScene(now);
+    updateHUD();
+  }
+  }catch(err){ if(!window.__dramaLoopErr){ window.__dramaLoopErr = String(err); console.warn("player frame skipped:", err); } }
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+
+/* ---------------- plans ---------------- */
+function renderPlans(){
+  var annual = S.billing === "annual";
+  Array.prototype.forEach.call($("billing").children, function(b){ b.classList.toggle("on", b.dataset.b === S.billing); });
+  var tier = S.plan === "free" ? "Free" : PLANS[S.plan].name;
+  $("tierLine").textContent = "Current tier: " + tier;
+  var html = '<div class="plan"><div class="ph"><h3>Free</h3><div class="price">RM 0 <small>/mo</small></div></div><div class="sub2">First 5 episodes free per series</div>' +
+    '<ul><li>Episodes 1–5 on every series</li><li>Watch a 5-second demo ad to unlock a later episode</li><li>Subtitles in EN, 中文, and BM</li></ul>' +
+    '<button class="btn block '+(S.plan==="free"?"cur":"ghost")+'" data-plan="free">'+(S.plan==="free"?"Current plan":"Switch to Free")+'</button></div>';
+  ["starter","plus"].forEach(function(k){
+    var p = PLANS[k], cur = S.plan === k;
+    html += '<div class="plan'+(p.rec?" rec":"")+'"><div class="ph"><h3>'+p.name+'</h3><div class="price">'+(annual ? p.annual + ' <small>/yr</small>' : p.monthly + ' <small>/mo</small>')+'</div></div>' +
+      (p.rec ? '<div class="rec-k">RECOMMENDED</div>' : '') + '<div class="sub2">'+p.sub+'</div>' +
+      '<ul>'+p.feats.map(function(f){ return '<li>'+f+'</li>'; }).join("")+'</ul>' +
+      (cur ? '<button class="btn block curplan" disabled>Current plan</button>' : '<button class="btn block red" data-plan="'+k+'">Start Demo Subscription</button>') + '</div>';
+  });
+  $("planCards").innerHTML = html;
+}
+$("billing").addEventListener("click", function(e){ var b = e.target.closest("button"); if(!b) return; S.billing = b.dataset.b; save(); renderPlans(); });
+$("planCards").addEventListener("click", function(e){
+  var b = e.target.closest("[data-plan]"); if(!b) return;
+  var k = b.dataset.plan;
+  S.plan = k; save(); renderPlans(); renderHome();
+  toast(k === "free" ? "Switched to Free" : PLANS[k].name + " is active");
+});
+$("resetBtn").onclick = function(){
+  try{ localStorage.removeItem(KEY); }catch(e){}
+  S = DEF(); save();
+  filter = "All"; fySeries = "signal";
+  if(playerOpen) closePlayer(true);
+  closeSheets();
+  renderHome(); renderList(); renderPlans(); refreshLang(); refreshSpeed();
+  setTab("plans");
+  toast("Demo state reset");
+};
+
+/* ---------------- init ---------------- */
+renderHome(); renderList(); renderPlans(); refreshLang(); refreshSpeed();
+window.__drama = {
+  state: function(){ return JSON.parse(JSON.stringify(S)); },
+  player: function(){ return {open:playerOpen, id:P.id, ep:P.ep, t:P.t, playing:P.playing, sub:$("sub").textContent, lang:S.lang}; },
+  locked: isLocked
+};
+})();
+</script>
+</body>
+</html>
