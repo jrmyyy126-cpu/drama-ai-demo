@@ -235,7 +235,7 @@ h1.page{font-family:var(--serif);font-size:38px;line-height:1.05;margin:6px 0 0;
     <!-- PLANS -->
     <section class="view" id="v-plans" data-view="plans">
       <div class="top">
-        <div><div class="eyebrow">Profile & Membership</div><h1 class="page">Plans</h1></div>
+        <div><div class="eyebrow">Profile &amp; Membership</div><h1 class="page">Plans</h1></div>
         <div class="badge">Investor Demo</div>
       </div>
       <div class="profile"><div class="avatar">DA</div><div><b>Founder preview</b><span id="tierLine">Current tier: Free</span></div></div>
@@ -440,7 +440,7 @@ function isLocked(sid, ep){ if(ep <= 5) return false; if(subscribed()) return fa
 function epTitle(sr, ep){ return sr.epTitles[(ep-1) % sr.epTitles.length]; }
 
 /* ---------------- art ---------------- */
-function esc(s){ return String(s).replace(/&/g,"&").replace(/</g,"<").replace(/"/g,"""); }
+function esc(s){ return String(s).replace(/&/g,"&"+"amp;").replace(/</g,"&"+"lt;").replace(/"/g,"&"+"quot;"); }
 function person(c, x, y, sc, mood){
   var g = '<g transform="translate('+x+' '+y+') scale('+sc+')">';
   // body
