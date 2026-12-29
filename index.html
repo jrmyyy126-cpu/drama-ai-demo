@@ -2317,7 +2317,6 @@ function toZh(str){
   else if((m = str.match(/^Episode (\d+) unlocked$/))){ out = "第" + m[1] + "集已解锁"; }
   else if((m = str.match(/^Watch 5-Second Demo Ad to Unlock Ep\. (\d+)$/))){ out = "观看 5 秒演示广告，解锁第" + m[1] + "集"; }
   else if((m = str.match(/^Unlocking Episode (\d+) in (\d+)s$/))){ out = m[2] + " 秒后解锁第" + m[1] + "集"; }
-  else if((m = str.match(/^(\d+) Episodes$/))){ out = "共 " + m[1] + " 集"; }
   else if((m = str.match(/^Ep\. (\d+) \/ (\d+)$/))){ out = "第" + m[1] + "集 / 共" + m[2] + "集"; }
   else if((m = str.match(/^Resume (.+), Ep\. (\d+)$/))){ out = "继续观看" + toZh(m[1]) + "，第" + m[2] + "集"; }
   else if((m = str.match(/^Details for (.+)$/))){ out = toZh(m[1]) + "详情"; }
@@ -2349,6 +2348,7 @@ function i18nText(n){
     if(core){
       var tr;
       if(p.hasAttribute("data-zh")) tr = p.getAttribute("data-zh");
+      else if(p.id === "epPickTotal" && /^\d+ Episodes$/.test(core)) tr = "共 " + parseInt(core, 10) + " 集";
       else if(p.matches(".ep small")) tr = "免费";
       else tr = toZh(core);
       if(tr !== core){
