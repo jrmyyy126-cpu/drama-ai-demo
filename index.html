@@ -726,6 +726,72 @@ html[lang="zh-CN"] .hero-carousel .hero-slide[data-hero="pontianak"] .copy h2{fo
  .splash.run .sw-final-halo,.splash.run .ruby-final-inner,.splash.run .ruby-final-rim{animation:none!important;opacity:0}
 }
 
+
+/* ---------------- Continue Watching + player episode picker ---------------- */
+.cw-sec[hidden]{display:none}
+.cw-sec{margin-top:22px}
+.nf-row.cw-row{gap:10px;scroll-padding-left:16px}
+.cw-card{flex:0 0 132px;width:132px;border-radius:8px;overflow:hidden;background:#1d1d20;border:1px solid rgba(255,255,255,.1)}
+.cw-poster{position:relative;display:block;width:100%;height:190px;overflow:hidden;background:#111;text-align:left;cursor:pointer}
+.cw-poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 18%}
+.cw-poster::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.12) 0%,transparent 35%,rgba(0,0,0,.12) 55%,rgba(0,0,0,.82) 100%);pointer-events:none}
+.cw-ep{position:absolute;top:7px;left:7px;z-index:2;padding:3px 7px;border-radius:4px;background:#d81f4a;color:#fff;font-size:10px;font-weight:800;line-height:1.2}
+.cw-play{position:absolute;left:50%;top:45%;z-index:2;width:42px;height:42px;transform:translate(-50%,-50%);border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(20,20,23,.38);border:1px solid rgba(255,255,255,.72);color:#fff;box-shadow:0 3px 12px rgba(0,0,0,.2)}
+.cw-play svg{width:22px;height:22px;margin-left:2px}
+.cw-title{position:absolute;left:8px;right:8px;bottom:11px;z-index:2;color:#fff;font-size:12px;font-weight:700;line-height:1.2;text-shadow:0 1px 5px rgba(0,0,0,.9);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cw-progress{position:absolute;left:0;right:0;bottom:0;z-index:3;height:4px;background:rgba(255,255,255,.28);overflow:hidden}
+.cw-progress i{display:block;height:100%;background:#f0244e;border-radius:0 2px 2px 0}
+.cw-foot{display:flex;align-items:center;justify-content:space-between;height:38px;padding:0 6px;background:#1b1b1e}
+.cw-info{width:34px;height:34px;display:flex;align-items:center;justify-content:center;border-radius:50%;color:#eee}
+.cw-info svg{width:22px;height:22px}
+.cw-more{height:34px;padding:0 7px;color:#bdbac1;font-size:11px;font-weight:600;border-radius:6px}
+.cw-info:active,.cw-more:active{background:rgba(255,255,255,.12)}
+
+.phead .ep-menu{width:auto;min-width:78px;height:36px;padding:0 11px;border-radius:999px;gap:5px;background:rgba(20,20,24,.58);border:1px solid rgba(255,255,255,.22);font-size:12px;font-weight:700;color:#fff;flex:0 0 auto}
+.phead .ep-menu svg{width:15px;height:15px}
+.phead .ep-menu + .ttl,.phead .ttl{flex:1;min-width:0;padding:0 6px}
+.phead .ttl b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ep-pick-btn{display:flex;align-items:center;justify-content:space-between;width:100%;height:38px;margin:0 0 10px;padding:0 13px;border-radius:10px;background:rgba(24,24,29,.68);border:1px solid rgba(255,255,255,.15);color:#fff;font-size:13px;font-weight:700;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.ep-pick-action{display:inline-flex;align-items:center;gap:5px;color:#eee}
+.ep-pick-action svg{width:16px;height:16px}
+#player .side{bottom:298px}
+
+.ep-backdrop{position:absolute;inset:0;z-index:25;background:rgba(0,0,0,.52);opacity:0;visibility:hidden;transition:opacity .25s ease,visibility .25s;touch-action:none}
+.ep-backdrop.on{opacity:1;visibility:visible}
+.ep-picker{position:absolute;left:0;right:0;bottom:0;z-index:26;max-height:82%;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;padding:9px 16px calc(20px + env(safe-area-inset-bottom));background:rgba(22,22,27,.88);-webkit-backdrop-filter:blur(24px) saturate(1.3);backdrop-filter:blur(24px) saturate(1.3);border-top:1px solid rgba(255,255,255,.14);border-radius:24px 24px 0 0;box-shadow:0 -20px 60px rgba(0,0,0,.5);transform:translate3d(0,105%,0);visibility:hidden;transition:transform .34s cubic-bezier(.2,.8,.2,1),visibility .34s;scrollbar-width:none}
+.ep-picker::-webkit-scrollbar{display:none}
+.ep-picker.on{transform:translate3d(0,0,0);visibility:visible}
+.ep-picker-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px}
+.ep-picker-heading{min-width:0}
+.ep-picker-k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#f06a88;font-weight:800;margin-bottom:4px}
+.ep-picker-heading h3{margin:0 0 4px;font-size:22px;line-height:1.15;font-weight:800}
+.ep-picker-total{font-size:13px;color:#b9b5c0}
+.ep-picker-x{flex:0 0 36px;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.1);color:#fff;font-size:25px;line-height:1;display:flex;align-items:center;justify-content:center}
+.ep-ranges{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-bottom:14px;padding-bottom:2px}
+.ep-ranges::-webkit-scrollbar{display:none}
+.ep-range{flex:0 0 auto;min-width:72px;height:34px;padding:0 14px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.08);color:#c8c5cd;font-size:13px;font-weight:700}
+.ep-range.on{background:#fff;color:#111;border-color:#fff}
+.ep-picker-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.ep-tile{position:relative;height:48px;border-radius:10px;background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.12);color:#fff;font-size:16px;font-weight:700;display:flex;align-items:center;justify-content:center;transition:transform .12s ease,background .15s ease}
+.ep-tile:active{transform:scale(.95)}
+.ep-tile.unlocked{background:rgba(224,183,125,.13);border-color:rgba(224,183,125,.28)}
+.ep-tile.locked{background:rgba(255,255,255,.035);border-color:rgba(255,255,255,.06);color:#85818d}
+.ep-lock{position:absolute;right:4px;top:4px;width:13px;height:13px;display:flex;color:#a6a1ad}
+.ep-lock svg{width:13px;height:13px}
+.ep-tile.current{background:linear-gradient(145deg,#e52b55,#bd123d);border-color:#ff6c8b;color:#fff;box-shadow:0 3px 14px rgba(216,31,74,.35)}
+.ep-eq{position:absolute;right:5px;bottom:5px;display:flex;align-items:flex-end;gap:2px;height:10px}
+.ep-eq i{display:block;width:2px;background:#fff;border-radius:1px}
+.ep-eq i:nth-child(1){height:5px}.ep-eq i:nth-child(2){height:10px}.ep-eq i:nth-child(3){height:7px}
+.ep-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 14px;margin-top:16px;color:#b9b5c0;font-size:11px}
+.ep-legend>span{display:inline-flex;align-items:center;gap:5px}
+.lg{display:inline-block;width:10px;height:10px;border-radius:3px;border:1px solid rgba(255,255,255,.18)}
+.lg.current{background:#d81f4a;border-color:#e52b55}
+.lg.free{background:rgba(255,255,255,.16)}
+.lg.unlocked{background:rgba(224,183,125,.35);border-color:rgba(224,183,125,.5)}
+.lg.locked{background:rgba(255,255,255,.025)}
+.cw-poster:focus-visible,.cw-info:focus-visible,.ep-tile:focus-visible,.ep-range:focus-visible,.ep-pick-btn:focus-visible,.ep-menu:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.ep-picker,.ep-backdrop,.ep-tile{transition:none}}
+
 </style>
 </head>
 <body>
@@ -847,7 +913,7 @@ html[lang="zh-CN"] .hero-carousel .hero-slide[data-hero="pontianak"] .copy h2{fo
       <div class="phead">
         <button class="back" id="pBack" aria-label="Back">←</button>
         <div class="ttl"><b id="pTitle"></b><span id="pEp"></span></div>
-        <button class="menu" id="pMenu" aria-label="Episodes">☰</button>
+        <button class="menu ep-menu" id="pMenu" type="button" aria-label="Episode picker" aria-haspopup="dialog" aria-controls="epPicker" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg><span data-zh="选集">Episodes</span></button>
       </div>
       <div class="swipehint" id="swipeHint">Swipe up for next</div>
       <div class="intro" id="intro"></div>
@@ -860,6 +926,7 @@ html[lang="zh-CN"] .hero-carousel .hero-slide[data-hero="pontianak"] .copy h2{fo
       <div class="pbottom">
         <div class="spk" id="spk">NARRATOR</div>
         <div class="sub" id="sub"></div>
+        <button type="button" class="ep-pick-btn" id="epPickBtn" aria-haspopup="dialog" aria-controls="epPicker" aria-expanded="false"><span id="epPickCurrent">Ep. 1 / 72</span><span class="ep-pick-action"><span data-zh="选集">Episodes</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></span></button>
         <div class="ctrls">
           <button class="pill lang on" data-l="en">EN</button>
           <button class="pill lang" data-l="zh">中文</button>
@@ -882,6 +949,19 @@ html[lang="zh-CN"] .hero-carousel .hero-slide[data-hero="pontianak"] .copy h2{fo
     <button data-t="list"><svg class="tb-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.8h11a1 1 0 0 1 1 1v15.6l-6.5-4.3-6.5 4.3V4.8a1 1 0 0 1 1-1z"/></svg><span>My List</span></button>
     <button data-t="plans"><svg class="tb-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.2 4h9.6l4 5.2L12 20.4 3.2 9.2z"/><path d="M3.2 9.2h17.6M9.4 4l-2 5.2L12 20.4l4.6-11.2-2-5.2"/></svg><span>Plans</span></button>
   </nav>
+
+  <!-- PLAYER EPISODE PICKER -->
+  <div class="ep-backdrop" id="epBackdrop"></div>
+  <div class="ep-picker" id="epPicker" role="dialog" aria-modal="true" aria-labelledby="epPickTitle" aria-hidden="true" inert>
+    <div class="grab"></div>
+    <div class="ep-picker-head">
+      <div class="ep-picker-heading"><div class="ep-picker-k" data-zh="选集">Episodes</div><h3 id="epPickTitle"></h3><div id="epPickTotal" class="ep-picker-total"></div></div>
+      <button type="button" class="ep-picker-x" id="epPickClose" aria-label="Close episode picker">&times;</button>
+    </div>
+    <div class="ep-ranges" id="epRanges" role="tablist" aria-label="Episode ranges"></div>
+    <div class="ep-picker-grid" id="epPickGrid" role="tabpanel"></div>
+    <div class="ep-legend"><span><i class="lg current"></i><span>Now watching</span></span><span><i class="lg free"></i><span data-zh="免费">Free</span></span><span><i class="lg unlocked"></i><span>Unlocked</span></span><span><i class="lg locked"></i><span>Locked</span></span></div>
+  </div>
 
   <!-- SERIES DRAWER -->
   <div class="scrim" id="scrim"></div>
@@ -1111,10 +1191,31 @@ var EP_LEN = function(ep){ return ep === 1 ? 36 : (ep === 2 ? 31 : 30 + ((ep * 7
 
 /* ---------------- state ---------------- */
 var KEY = "dramaai.demo.v1";
-var DEF = function(){ return {plan:"free", billing:"annual", adUnlocked:{}, saved:["lanterns"], liked:{}, progress:{orchard:{ep:2,t:6}, signal:{ep:1,t:3}}, lang:"en", speed:1, muted:true}; };
+var DEF = function(){ return {plan:"free", billing:"annual", adUnlocked:{}, saved:["lanterns"], liked:{}, progress:{jade:{ep:3,t:EP_LEN(3)*.68}, signal:{ep:2,t:EP_LEN(2)*.42}}, watchOrder:["jade","signal"], cwVersion:1, lang:"en", speed:1, muted:true}; };
 var S = load();
 function load(){
-  try{ var r = localStorage.getItem(KEY); if(r){ var o = JSON.parse(r); var d = DEF(); for(var k in d){ if(!(k in o)) o[k]=d[k]; } return o; } }catch(e){}
+  try{
+    var r = localStorage.getItem(KEY);
+    if(r){
+      var o = JSON.parse(r), d = DEF();
+      var needsMigration = o.cwVersion !== 1;
+      for(var k in d){ if(!(k in o)) o[k]=d[k]; }
+      if(needsMigration){
+        // Preserve episodes the returning viewer actually watched; replace only untouched old demo seeds.
+        var pr = o.progress || {};
+        if(pr.orchard && pr.orchard.ep === 2 && pr.orchard.t === 6) delete pr.orchard;
+        if(!pr.signal || (pr.signal.ep === 1 && pr.signal.t === 3)) pr.signal = d.progress.signal;
+        if(!pr.jade) pr.jade = d.progress.jade;
+        o.progress = pr;
+        o.watchOrder = ["jade","signal"].concat(Object.keys(pr).filter(function(id){ return id !== "jade" && id !== "signal"; }));
+        o.cwVersion = 1;
+      }
+      if(!o.progress || typeof o.progress !== "object") o.progress = d.progress;
+      if(!Array.isArray(o.watchOrder)) o.watchOrder = Object.keys(o.progress);
+      if(needsMigration){ try{ localStorage.setItem(KEY, JSON.stringify(o)); }catch(e){} }
+      return o;
+    }
+  }catch(e){}
   return DEF();
 }
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} if(window.__acctRefresh) window.__acctRefresh(); }
@@ -1344,6 +1445,53 @@ function heroGo(i, dir){
   syncHero();
 }
 
+
+/* ---------------- continue watching ---------------- */
+var INFO_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.4v.1"/></svg>';
+var LOCK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>';
+function cwIds(){
+  var ids = [], seen = {};
+  (S.watchOrder || []).concat(Object.keys(S.progress || {})).forEach(function(id){
+    if(seen[id] || !S.progress[id]) return;
+    if(!SERIES.some(function(s){ return s.id === id; })) return;
+    seen[id] = true; ids.push(id);
+  });
+  return ids;
+}
+function cwPercent(p){
+  var dur = EP_LEN(p.ep);
+  return Math.max(0, Math.min(100, Math.round(((p.t || 0) / dur) * 100)));
+}
+function cwCardsHTML(){
+  return cwIds().map(function(id){
+    var s = byId(id), p = S.progress[id], pc = cwPercent(p);
+    return '<div class="cw-card" data-cw="'+id+'" data-ep="'+p.ep+'">' +
+      '<button type="button" class="cw-poster" data-act="resume" data-id="'+id+'" aria-label="Resume '+esc(s.title)+', Ep. '+p.ep+'">' +
+        posterImg(s) +
+        '<span class="cw-ep">Ep. '+p.ep+'</span>' +
+        '<span class="cw-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l10.5-6.5z"/></svg></span>' +
+        '<span class="cw-title">'+esc(s.title)+'</span>' +
+        '<span class="cw-progress" role="progressbar" aria-label="Watch progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pc+'"><i style="width:'+pc+'%"></i></span>' +
+      '</button>' +
+      '<div class="cw-foot"><button type="button" class="cw-info" data-act="details" data-id="'+id+'" aria-label="Details for '+esc(s.title)+'" title="Details for '+esc(s.title)+'">'+INFO_SVG+'</button>' +
+      '<button type="button" class="cw-more" data-act="details" data-id="'+id+'" tabindex="-1" aria-hidden="true">'+'<span>Details</span>'+'</button></div>' +
+    '</div>';
+  }).join("");
+}
+function continueWatchingHTML(){
+  var cards = cwCardsHTML();
+  return '<section class="nf-sec cw-sec" id="continueWatching"'+(cards?"":" hidden")+'><h2 class="nf-h">Continue Watching</h2><div class="nf-row cw-row" id="cwRow">'+cards+'</div></section>';
+}
+function renderContinueWatching(toFront){
+  var sec = $("continueWatching"), row = $("cwRow");
+  if(!sec || !row) return;
+  var left = toFront ? 0 : row.scrollLeft;
+  row.innerHTML = cwCardsHTML();
+  sec.hidden = !row.children.length;
+  row.scrollLeft = left;
+  applyPosterUrls();
+}
+
 function renderHome(){
   $("chips").innerHTML = GENRES.map(function(g){
     return '<button class="chip'+(g===filter?" on":"")+'" type="button" data-g="'+g+'" role="tab" aria-selected="'+(g===filter?"true":"false")+'">'+g+'</button>';
@@ -1353,6 +1501,7 @@ function renderHome(){
   feed.__keepCarousel = (filter === "All" && existingCarousel) ? existingCarousel : null;
   if(filter === "All"){
     var html = heroCarouselHTML();
+    html += continueWatchingHTML();
     html += top10HTML();
     html += rowHTML("Only Originals", ONLY, "tall");
     html += collectionHTML();
@@ -1564,7 +1713,11 @@ function openPaywall(id, ep){
   $("paywall").classList.add("on"); $("scrim").classList.add("on");
   $("pwAd").onclick = function(){ startAd(id, ep); };
   $("pwPlans").onclick = function(){ closeSheets(); if(playerOpen) closePlayer(true); setTab("plans"); };
-  $("pwClose").onclick = function(){ closeSheets(); pendingPlay = null; };
+  $("pwClose").onclick = function(){
+    closeSheets(); pendingPlay = null;
+    if(paywallResume && playerOpen) setPlaying(true);
+    paywallResume = false;
+  };
 }
 var adTimer = null;
 function startAd(id, ep){
@@ -1614,11 +1767,17 @@ function openPlayer(id, ep, from){
   resizeCanvas();
   refreshSide(); refreshLang(); refreshSpeed();
   setPlaying(true);
-  S.progress[id] = {ep:ep, t:P.t}; save();
+  S.progress[id] = {ep:ep, t:P.t};
+  S.watchOrder = [id].concat((S.watchOrder || []).filter(function(x){ return x !== id; }));
+  save();
+  $("epPickCurrent").textContent = "Ep. " + ep + " / " + s.eps;
+  renderContinueWatching(true);
   setTimeout(function(){ $("swipeHint").style.opacity = 0; }, 3500);
 }
 function closePlayer(silent){
   if(!playerOpen) return;
+  if(epPickerOpen) hideEpPicker();
+  paywallResume = false;
   recordProgress();
   playerOpen = false; setPlaying(false);
   app.classList.remove("playing");
@@ -1631,7 +1790,12 @@ function closePlayer(silent){
     if(back === "list") renderList();
   }
 }
-function recordProgress(){ if(!P.id) return; S.progress[P.id] = {ep:P.ep, t:Math.floor(P.t)}; save(); }
+function recordProgress(){
+  if(!P.id) return;
+  S.progress[P.id] = {ep:P.ep, t:P.t};
+  save();
+  renderContinueWatching(false);
+}
 function setPlaying(v){ P.playing = v; P.last = performance.now(); $("playBtn").textContent = v ? "Pause" : "Play"; $("tState").textContent = v ? "Playing" : "Paused"; $("pausedIc").classList.toggle("on", !v && playerOpen); }
 
 function goEp(delta){
@@ -1650,7 +1814,8 @@ $("prevBtn").onclick = function(){ goEp(-1); };
 $("nextBtn").onclick = function(){ goEp(1); };
 $("playBtn").onclick = function(){ setPlaying(!P.playing); };
 $("pBack").onclick = function(){ closePlayer(false); };
-$("pMenu").onclick = function(){ setPlaying(false); openDrawer(P.id); };
+$("pMenu").onclick = function(){ showEpPicker(); };
+$("epPickBtn").onclick = function(){ showEpPicker(); };
 $("player").addEventListener("click", function(e){
   if(e.target.closest("button") || e.target.closest(".scrub") || e.target.closest(".pbottom")) return;
   setPlaying(!P.playing);
@@ -1806,7 +1971,7 @@ function loop(now){
         P.t = P.dur;
         setPlaying(false);
         var s = byId(P.id);
-        if(P.ep < s.eps){ setTimeout(function(){ if(playerOpen && !P.playing && P.t >= P.dur) goEp(1); }, 600); }
+        if(P.ep < s.eps){ setTimeout(function(){ if(playerOpen && !P.playing && P.t >= P.dur && !epPickerOpen) goEp(1); }, 600); }
       }
       if(now - lastSave > 2000){ lastSave = now; recordProgress(); }
     }
@@ -1846,6 +2011,7 @@ $("planCards").addEventListener("click", function(e){
 $("resetBtn").onclick = function(){
   try{ localStorage.removeItem(KEY); localStorage.removeItem(UI_KEY); }catch(e){}
   uiLang = "en";
+  if(playerOpen) closePlayer(true);
   S = DEF(); save();
   filter = "All"; fySeries = "signal";
   heroIndex = 0; heroGesture = null; stopHeroTimer();
@@ -1963,6 +2129,110 @@ $("acctLang").addEventListener("click", function(e){
 });
 $("acctPlans").onclick = function(){ closeAccount(); if(playerOpen) closePlayer(true); setTab("plans"); };
 $("acctReset").onclick = function(){ closeAccount(); $("resetBtn").click(); };
+
+/* ---------------- player episode picker ---------------- */
+var epPickerOpen = false, epResumeAfter = false, epRange = 0, epReturnFocus = null, paywallResume = false;
+function renderEpPicker(){
+  var s = byId(P.id);
+  $("epPickTitle").textContent = s.title;
+  $("epPickTotal").textContent = s.eps + " Episodes";
+  var ranges = Math.ceil(s.eps / 30), tabs = "";
+  if(epRange < 0 || epRange >= ranges) epRange = 0;
+  for(var r = 0; r < ranges; r++){
+    var a = r * 30 + 1, b = Math.min(s.eps, (r + 1) * 30);
+    tabs += '<button type="button" role="tab" class="ep-range'+(r===epRange?" on":"")+'" data-range="'+r+'" aria-selected="'+(r===epRange?"true":"false")+'" aria-controls="epPickGrid">'+a+'–'+b+'</button>';
+  }
+  $("epRanges").innerHTML = tabs;
+  var grid = "";
+  for(var e = epRange * 30 + 1; e <= Math.min(s.eps,(epRange+1)*30); e++){
+    var locked = isLocked(P.id,e), current = e === P.ep;
+    var state = locked ? "locked" : (e <= 5 ? "free" : "unlocked");
+    var label = "Select episode " + e + (current ? ", current" : "") + (locked ? ", locked" : "");
+    grid += '<button type="button" class="ep-tile '+state+(current?" current":"")+'" data-pick="'+e+'" aria-label="'+label+'"'+(current?' aria-current="true"':'')+'>' +
+      '<span class="ep-num">'+e+'</span>' +
+      (current ? '<span class="ep-eq" aria-hidden="true"><i></i><i></i><i></i></span>' :
+        locked ? '<span class="ep-lock" aria-hidden="true">'+LOCK_SVG+'</span>' : '') +
+      '</button>';
+  }
+  $("epPickGrid").innerHTML = grid;
+}
+function showEpPicker(){
+  if(!playerOpen || epPickerOpen) return;
+  epReturnFocus = document.activeElement;
+  epResumeAfter = !!P.playing;
+  setPlaying(false);
+  recordProgress();
+  epRange = Math.floor((P.ep - 1) / 30);
+  renderEpPicker();
+  epPickerOpen = true;
+  $("epPicker").removeAttribute("inert");
+  $("epPicker").setAttribute("aria-hidden","false");
+  $("epPicker").classList.add("on");
+  $("epBackdrop").classList.add("on");
+  $("pMenu").setAttribute("aria-expanded","true");
+  $("epPickBtn").setAttribute("aria-expanded","true");
+  try{ $("epPickClose").focus({preventScroll:true}); }catch(e){}
+}
+function hideEpPicker(){
+  epPickerOpen = false;
+  var el = $("epPicker");
+  if(!el) return;
+  el.classList.remove("on");
+  el.setAttribute("aria-hidden","true");
+  el.setAttribute("inert","");
+  $("epBackdrop").classList.remove("on");
+  $("pMenu").setAttribute("aria-expanded","false");
+  $("epPickBtn").setAttribute("aria-expanded","false");
+}
+function dismissEpPicker(){
+  if(!epPickerOpen) return;
+  hideEpPicker();
+  if(playerOpen && epResumeAfter) setPlaying(true);
+  epResumeAfter = false;
+  try{ if(epReturnFocus && epReturnFocus.focus) epReturnFocus.focus({preventScroll:true}); }catch(e){}
+}
+$("epPickClose").onclick = dismissEpPicker;
+$("epBackdrop").onclick = dismissEpPicker;
+$("epRanges").addEventListener("click",function(e){
+  var b = e.target.closest("[data-range]"); if(!b) return;
+  epRange = +b.dataset.range;
+  renderEpPicker();
+  var active = $("epRanges").querySelector(".ep-range.on");
+  try{ if(active) active.focus({preventScroll:true}); }catch(err){}
+});
+$("epPickGrid").addEventListener("click",function(e){
+  var b = e.target.closest("[data-pick]"); if(!b) return;
+  var id = P.id, ep = +b.dataset.pick;
+  recordProgress();
+  hideEpPicker();
+  var wasPlaying = epResumeAfter;
+  epResumeAfter = false;
+  if(isLocked(id,ep)){
+    setPlaying(false);
+    pendingPlay = {id:id,ep:ep};
+    openPaywall(id,ep);
+    paywallResume = wasPlaying;
+    return;
+  }
+  openPlayer(id,ep);
+});
+document.addEventListener("keydown",function(e){
+  if(!epPickerOpen) return;
+  if(e.key === "Escape"){
+    e.preventDefault(); e.stopImmediatePropagation();
+    dismissEpPicker();
+  } else if(e.key === "Tab"){
+    var f = Array.prototype.slice.call($("epPicker").querySelectorAll("button:not([disabled])"));
+    if(!f.length) return;
+    var first=f[0], last=f[f.length-1];
+    if(e.shiftKey && (document.activeElement===first || !$("epPicker").contains(document.activeElement))){ e.preventDefault(); last.focus(); }
+    else if(!e.shiftKey && (document.activeElement===last || !$("epPicker").contains(document.activeElement))){ e.preventDefault(); first.focus(); }
+  }
+},true);
+function persistActivePlayback(){ if(playerOpen) recordProgress(); }
+window.addEventListener("pagehide",persistActivePlayback);
+document.addEventListener("visibilitychange",function(){ if(document.hidden) persistActivePlayback(); });
+
 document.addEventListener("keydown", function(e){
   if(e.key !== "Escape") return;
   if(searchOpen()){ closeSearch(); e.preventDefault(); }
@@ -2022,7 +2292,7 @@ document.addEventListener("keydown", function(e){
 var UI_KEY = "juplay.ui.lang";
 var uiLang = "en";
 try{ uiLang = localStorage.getItem(UI_KEY) === "zh" ? "zh" : "en"; }catch(e){}
-var ZH = {"Home":"首页","For You":"推荐","My List":"片单","Plans":"会员","All":"全部","THRILLER":"悬疑","DRAMA":"都市","ROMANCE":"爱情","HORROR":"恐怖","ACTION":"动作","SCI-FI":"科幻","Locked episode":"本集未解锁","Thriller":"悬疑","Drama":"都市","Romance":"爱情","Horror":"恐怖","Action":"动作","Sci-Fi":"科幻","Trending Now":"热播榜单","New This Week":"最新上线","New Releases":"最新上线","Watch Ep. 1":"观看第1集","✓ Saved":"✓ 已收藏","✓ In My List":"✓ 已在片单","In My List":"已在片单","Details":"详情","Search":"搜索","Account":"账户","Close":"关闭","Clear search":"清除搜索","Search titles, genres, or stories...":"搜索剧名、类型或剧情…","Search titles, genres, or stories":"搜索剧名、类型或剧情","All series":"全部剧集","No titles found":"未找到相关剧集","Try another title, genre, or story keyword.":"试试其他剧名、类型或剧情关键词。","Demo viewer":"演示用户","DA":"演","My List saved":"已收藏片单","Unlocked episodes":"已解锁集数","Subtitle language":"字幕语言","App language":"界面语言","View Plans":"查看会员方案","Reset Demo State":"重置演示状态","Close account":"关闭账户","Free":"免费版","Starter":"基础会员","Plus":"尊享会员","Starter · RM 6.90/mo":"基础会员 · RM 6.90/月","Plus · RM 9.90/mo":"尊享会员 · RM 9.90/月","Your Library":"我的片库","Continue Watching":"继续观看","Bookmarked series":"收藏的剧集","Profile & Membership":"账户与会员","Investor Demo":"投资人演示版","Founder preview":"创始人预览","Monthly":"按月","Annual":"按年","Malaysia Price Comparison":"马来西亚价格对比","Capped at RM 9.90":"最高仅 RM 9.90","JuPlay stays under a hawker dinner. General streaming and coin walls do not.":"本应用的月费比一顿小贩中心晚餐还便宜。其他流媒体平台和金币解锁平台可做不到。","Plan":"方案","JuPlay Starter":"基础会员","JuPlay Plus":"尊享会员","Netflix Mobile":"奈飞手机版","Netflix Basic":"奈飞基础版","Netflix Standard":"奈飞标准版","Netflix Premium":"奈飞高级版","Typical coin wall, 70 eps":"常见金币解锁（70 集）","Netflix Malaysia figures use the post-September 2026 listed plans. Coin-wall range is an illustrative pay-per-episode comparison.":"奈飞马来西亚价格参考 2026 年 9 月后公布的方案。金币解锁价格区间仅为单集付费的示例对比。","Demo only. No payment is taken and no real subscription starts.":"仅为演示，不会收取任何费用，也不会开启真实订阅。","First 5 episodes free per series":"每部剧前 5 集免费","Episodes 1–5 on every series":"每部剧可看第 1–5 集","Watch a 5-second demo ad to unlock a later episode":"观看 5 秒演示广告，解锁后续单集","Subtitles in EN, 中文, and BM":"提供英语、中文和马来语字幕","Current plan":"当前方案","Switch to Free":"切换至免费版","Start Demo Subscription":"开始演示订阅","RECOMMENDED":"推荐","Full catalogue on one phone":"单台手机畅看全部剧集","Full catalogue":"全部剧集","1080p playback":"1080p 高清播放","1 mobile device":"1 台移动设备","Light ads between series":"剧集之间少量广告","Multi-language subtitles":"多语言字幕","Ad-free, early access, two devices":"无广告、抢先看、支持两台设备","Ad-free full catalogue":"无广告畅看全部剧集","2 devices":"2 台设备","Early access":"新剧抢先看","Offline downloads":"离线下载","/mo":"/月","/yr":"/年","Back":"返回","Episodes":"剧集","Swipe up for next":"上滑观看下一集","Like":"点赞","Save":"收藏","Mute":"静音","Sound":"声音","On":"开启","Playing":"播放中","Paused":"已暂停","Prev":"上一集","Pause":"暂停","Play":"播放","Next":"下一集","Main":"主导航","Series details":"剧集详情","Locked Episode":"本集未解锁","Free includes the first 5 episodes of every series. Unlock this episode with a plan, or watch a 5-second demo ad.":"免费版可观看每部剧的前 5 集。开通会员或观看 5 秒演示广告即可解锁本集。","See plans from RM 6.90":"查看会员方案，RM 6.90 起","Not now":"暂不","DEMO AD · NO REAL ADVERTISER":"演示广告 · 无真实广告商","Full catalogue. No coin walls. From RM 6.90.":"畅看全部剧集，无需金币解锁。RM 6.90 起。","Cancel":"取消","JuPlay · Investor Demo · Best viewed on iPhone":"剧 · 投资人演示版 · 推荐使用苹果手机浏览","Removed from My List":"已从片单移除","Added to My List":"已加入片单","Nothing yet. Start an episode and it will show up here.":"暂无记录。开始观看一集后，记录会显示在这里。","You're on Episode 1":"当前已是第 1 集","Sound off (demo scenes are silent)":"声音已关闭（演示画面无声）","Sound on (demo scenes are silent)":"声音已开启（演示画面无声）","Switched to Free":"已切换至免费版","Starter is active":"基础会员已开通","Plus is active":"尊享会员已开通","Demo state reset":"演示状态已重置","AI ORIGINAL":"AI 原创","AI":"AI","JuPlay":"剧","Kuala Lumpur":"吉隆坡","Workplace":"职场","KLCC":"双子塔","City Love":"都市爱情","Rain":"雨天","Supernatural":"超自然","Apartment":"公寓","Heist":"劫案","Underground":"地下","Near Future":"近未来","NARRATOR":"旁白","AINA":"艾娜","REZA":"雷扎","VOICE":"神秘声音","BOSS":"上司","HANA":"哈娜","STRANGER":"陌生人","ALYA":"阿莉雅","IMAN":"伊曼","NEIGHBOUR":"邻居","RIZAL":"里扎尔","MAYA":"玛雅","CREW":"队员","SURI":"苏莉","COLLEAGUE":"同事","Costume":"古装","Historical":"历史","Wuxia":"武侠","Urban":"都市","COSTUME":"古装","HISTORICAL":"历史","WUXIA":"武侠","URBAN":"都市","Top 10 in Malaysia Today":"今日马来西亚热播 Top 10","Only Originals":"独家原创剧场","Dynasty & Legends":"古装与传奇","Featured Collection":"年度特辑","Explore All":"探索全部","Southeast Asian & Malaysian Hits":"东南亚人气推荐","Costume, Historical & Wuxia":"古装 · 历史 · 武侠","Sci-Fi, Thriller & Action":"科幻 · 悬疑 · 动作","Asian Romance & Midnight Horror":"亚洲爱情与午夜恐怖","New Episode":"更新中","Recently Added":"最新上线","Watch Now":"立即观看","+ My List":"+ 片单","Genres":"类型","Palace":"宫廷","Dynasty":"王朝","Nanyang":"南洋","Maritime":"航海","Malacca":"马六甲","Cyberpunk":"赛博朋克","Orbital":"星轨","Martial Arts":"武打","Jianghu":"江湖","Penang":"槟城","Monsoon":"季风","George Town":"乔治市","Folklore":"民间传说","Pontianak":"庞蒂雅娜","Bungalow":"洋房","YULAN":"玉兰","PRINCE":"太子","CONSORT":"妃嫔","ISMAIL":"伊斯梅尔","CHEN":"陈伟","LINA":"莉娜","KAEL":"凯尔","SHUANG":"林霜","MEI":"美玲","ARIF":"阿里夫","AISYAH":"艾莎","DANISH":"达尼什","Featured dramas":"精选短剧"};
+var ZH = {"Home":"首页","For You":"推荐","My List":"片单","Plans":"会员","All":"全部","THRILLER":"悬疑","DRAMA":"都市","ROMANCE":"爱情","HORROR":"恐怖","ACTION":"动作","SCI-FI":"科幻","Locked episode":"本集未解锁","Thriller":"悬疑","Drama":"都市","Romance":"爱情","Horror":"恐怖","Action":"动作","Sci-Fi":"科幻","Trending Now":"热播榜单","New This Week":"最新上线","New Releases":"最新上线","Watch Ep. 1":"观看第1集","✓ Saved":"✓ 已收藏","✓ In My List":"✓ 已在片单","In My List":"已在片单","Details":"详情","Search":"搜索","Account":"账户","Close":"关闭","Clear search":"清除搜索","Search titles, genres, or stories...":"搜索剧名、类型或剧情…","Search titles, genres, or stories":"搜索剧名、类型或剧情","All series":"全部剧集","No titles found":"未找到相关剧集","Try another title, genre, or story keyword.":"试试其他剧名、类型或剧情关键词。","Demo viewer":"演示用户","DA":"演","My List saved":"已收藏片单","Unlocked episodes":"已解锁集数","Subtitle language":"字幕语言","App language":"界面语言","View Plans":"查看会员方案","Reset Demo State":"重置演示状态","Close account":"关闭账户","Free":"免费版","Starter":"基础会员","Plus":"尊享会员","Starter · RM 6.90/mo":"基础会员 · RM 6.90/月","Plus · RM 9.90/mo":"尊享会员 · RM 9.90/月","Your Library":"我的片库","Continue Watching":"继续观看","Bookmarked series":"收藏的剧集","Profile & Membership":"账户与会员","Investor Demo":"投资人演示版","Founder preview":"创始人预览","Monthly":"按月","Annual":"按年","Malaysia Price Comparison":"马来西亚价格对比","Capped at RM 9.90":"最高仅 RM 9.90","JuPlay stays under a hawker dinner. General streaming and coin walls do not.":"本应用的月费比一顿小贩中心晚餐还便宜。其他流媒体平台和金币解锁平台可做不到。","Plan":"方案","JuPlay Starter":"基础会员","JuPlay Plus":"尊享会员","Netflix Mobile":"奈飞手机版","Netflix Basic":"奈飞基础版","Netflix Standard":"奈飞标准版","Netflix Premium":"奈飞高级版","Typical coin wall, 70 eps":"常见金币解锁（70 集）","Netflix Malaysia figures use the post-September 2026 listed plans. Coin-wall range is an illustrative pay-per-episode comparison.":"奈飞马来西亚价格参考 2026 年 9 月后公布的方案。金币解锁价格区间仅为单集付费的示例对比。","Demo only. No payment is taken and no real subscription starts.":"仅为演示，不会收取任何费用，也不会开启真实订阅。","First 5 episodes free per series":"每部剧前 5 集免费","Episodes 1–5 on every series":"每部剧可看第 1–5 集","Watch a 5-second demo ad to unlock a later episode":"观看 5 秒演示广告，解锁后续单集","Subtitles in EN, 中文, and BM":"提供英语、中文和马来语字幕","Current plan":"当前方案","Switch to Free":"切换至免费版","Start Demo Subscription":"开始演示订阅","RECOMMENDED":"推荐","Full catalogue on one phone":"单台手机畅看全部剧集","Full catalogue":"全部剧集","1080p playback":"1080p 高清播放","1 mobile device":"1 台移动设备","Light ads between series":"剧集之间少量广告","Multi-language subtitles":"多语言字幕","Ad-free, early access, two devices":"无广告、抢先看、支持两台设备","Ad-free full catalogue":"无广告畅看全部剧集","2 devices":"2 台设备","Early access":"新剧抢先看","Offline downloads":"离线下载","/mo":"/月","/yr":"/年","Back":"返回","Episodes":"剧集","Swipe up for next":"上滑观看下一集","Like":"点赞","Save":"收藏","Mute":"静音","Sound":"声音","On":"开启","Playing":"播放中","Paused":"已暂停","Prev":"上一集","Pause":"暂停","Play":"播放","Next":"下一集","Main":"主导航","Series details":"剧集详情","Locked Episode":"本集未解锁","Free includes the first 5 episodes of every series. Unlock this episode with a plan, or watch a 5-second demo ad.":"免费版可观看每部剧的前 5 集。开通会员或观看 5 秒演示广告即可解锁本集。","See plans from RM 6.90":"查看会员方案，RM 6.90 起","Not now":"暂不","DEMO AD · NO REAL ADVERTISER":"演示广告 · 无真实广告商","Full catalogue. No coin walls. From RM 6.90.":"畅看全部剧集，无需金币解锁。RM 6.90 起。","Cancel":"取消","JuPlay · Investor Demo · Best viewed on iPhone":"剧 · 投资人演示版 · 推荐使用苹果手机浏览","Removed from My List":"已从片单移除","Added to My List":"已加入片单","Nothing yet. Start an episode and it will show up here.":"暂无记录。开始观看一集后，记录会显示在这里。","You're on Episode 1":"当前已是第 1 集","Sound off (demo scenes are silent)":"声音已关闭（演示画面无声）","Sound on (demo scenes are silent)":"声音已开启（演示画面无声）","Switched to Free":"已切换至免费版","Starter is active":"基础会员已开通","Plus is active":"尊享会员已开通","Demo state reset":"演示状态已重置","AI ORIGINAL":"AI 原创","AI":"AI","JuPlay":"剧","Kuala Lumpur":"吉隆坡","Workplace":"职场","KLCC":"双子塔","City Love":"都市爱情","Rain":"雨天","Supernatural":"超自然","Apartment":"公寓","Heist":"劫案","Underground":"地下","Near Future":"近未来","NARRATOR":"旁白","AINA":"艾娜","REZA":"雷扎","VOICE":"神秘声音","BOSS":"上司","HANA":"哈娜","STRANGER":"陌生人","ALYA":"阿莉雅","IMAN":"伊曼","NEIGHBOUR":"邻居","RIZAL":"里扎尔","MAYA":"玛雅","CREW":"队员","SURI":"苏莉","COLLEAGUE":"同事","Costume":"古装","Historical":"历史","Wuxia":"武侠","Urban":"都市","COSTUME":"古装","HISTORICAL":"历史","WUXIA":"武侠","URBAN":"都市","Top 10 in Malaysia Today":"今日马来西亚热播 Top 10","Only Originals":"独家原创剧场","Dynasty & Legends":"古装与传奇","Featured Collection":"年度特辑","Explore All":"探索全部","Southeast Asian & Malaysian Hits":"东南亚人气推荐","Costume, Historical & Wuxia":"古装 · 历史 · 武侠","Sci-Fi, Thriller & Action":"科幻 · 悬疑 · 动作","Asian Romance & Midnight Horror":"亚洲爱情与午夜恐怖","New Episode":"更新中","Recently Added":"最新上线","Watch Now":"立即观看","+ My List":"+ 片单","Genres":"类型","Palace":"宫廷","Dynasty":"王朝","Nanyang":"南洋","Maritime":"航海","Malacca":"马六甲","Cyberpunk":"赛博朋克","Orbital":"星轨","Martial Arts":"武打","Jianghu":"江湖","Penang":"槟城","Monsoon":"季风","George Town":"乔治市","Folklore":"民间传说","Pontianak":"庞蒂雅娜","Bungalow":"洋房","YULAN":"玉兰","PRINCE":"太子","CONSORT":"妃嫔","ISMAIL":"伊斯梅尔","CHEN":"陈伟","LINA":"莉娜","KAEL":"凯尔","SHUANG":"林霜","MEI":"美玲","ARIF":"阿里夫","AISYAH":"艾莎","DANISH":"达尼什","Featured dramas":"精选短剧","Episode picker":"选集","Close episode picker":"关闭选集","Episode ranges":"剧集范围","Watch progress":"观看进度","Now watching":"正在观看","Unlocked":"已解锁","Locked":"需解锁"};
 var SERIES_ZH = {"signal":{"title":"信号失联","hook":"一名夜班工程师，听见了明天的自己在说话。","syn":"在雨水笼罩的吉隆坡，信号工程师艾娜·拉赫曼截获了一段来自未完工高塔的广播。信号那头是她自己的声音，录制时间却比现在超前一天，正恳求全城居民待在室内。她与上司雷扎·马利克追踪这个非法频率，穿过被洪水淹没的维修隧道和隐秘的企业基地，最终走进只在午夜后出现的另一个独立广场。","eps":["未完工的高塔","超前的一天","隧道里的杂音","118 频道","第二道天际线","她的声音，来自明天","隐秘基地","雨中密码"]},"corner":{"title":"顶层风暴","hook":"周五被解雇，周一却被一位陌生人提拔。","syn":"周五下午，初级分析师哈娜被带出了玻璃写字楼。周一，一位匿名投资者邀请她加入当初解雇她的董事会，条件只有一个：查出是谁一直在出卖公司机密。","eps":["周五下午五点","神秘邀约","周一董事会","泄密","玻璃围墙","反击"]},"lanterns":{"title":"雨后霓虹","hook":"他们曾在这条街分手。今夜，雨让他们重逢。","syn":"五年前不告而别的摄影师丹尼尔，在一个霓虹闪烁的雨夜，偶遇了初恋、咖啡馆老板阿莉雅。阿莉雅月底就要与别人订婚。在七个雨夜中，旧信、未接来电和一个未兑现的承诺，让两人重新面对当年未曾做出的选择。","eps":["同一条街","未寄出的信","双人餐桌","她的戒指","七个夜晚","末班车"]},"orchard":{"title":"第十三层","hook":"电梯停在了一个按钮面板上不存在的楼层。","syn":"护士伊曼搬进一间廉价的高层公寓，发现电梯总是停在这栋楼根本不存在的第十三层。每晚凌晨 3 点 13 分，都有邻居准时敲门；每天早上，又会有一名住户失踪。走廊监控拍到伊曼打开了门，可她明明从未离开过床。","eps":["第十三层","凌晨 3:13","敲门声","失踪的邻居","监控画面","别开门"]},"moon":{"title":"午夜劫案","hook":"最后一单生意。同一支队伍。绝不容许任何失误。","syn":"在那次失去弟弟的行动后，逃亡司机里扎尔发誓就此金盆洗手。当他的老伙伴们被诬陷参与一场抢劫时，他只有一个夜晚，潜入城市地下那座霓虹闪烁的金库，为伙伴洗清冤屈，并甩开陷害他们的人。","eps":["最后一单","旧日伙伴","地下金库","双重背叛","火星四溅","无路可退"]},"pearl":{"title":"记忆密码","hook":"她能修改任何人的记忆，却有人修改了她的。","syn":"在近未来的城市里，记忆工程师苏莉靠设计植入装置、替人删除痛苦记忆为生。一天醒来，她发现脑中多了一个陌生人的记忆，实验室日志上还有她本人的签名。她意识到有人改写了她的过去，而管理实验室的人工智能正监视着她剩下的每一个念头。","eps":["空白记忆","陌生人的记忆","以她之名","实验室日志","谁在监视","重写记忆"]},"jade":{"title":"玉阙深宫","hook":"她以新娘的身份入宫，却留下来争夺王座。","syn":"灯节前夕，名门之女沈玉兰被送入玉阙深宫，以婚姻维系一段脆弱的盟约。红绸与金殿背后，敌对妃嫔把秘密当作毒药交换。当她的丈夫太子被指控谋反时，玉兰必须在出卖她的家族和忌惮她的王座之间做出选择。","eps":["灯节新娘","红绸","毒酒","被指控的太子","屏风之后","玉玺"]},"malacca":{"title":"马六甲风云","hook":"两位商人，一片海峡，一个等待潮汐的帝国。","syn":"十五世纪，马来港口官敦伊斯梅尔与中国商使陈伟在马六甲港相遇，宝船挤满了海峡。一份被盗的货单可能引发苏丹国与船队之间的战争。为了让港口继续开放，他们必须智胜对手商人、风暴，以及写在丝绸上的阴谋。","eps":["万王之港","宝船舰队","丝绸账册","夜潮","被盗的货单","开放的海峡"]},"orbital":{"title":"星轨2099","hook":"通往轨道的电梯本为拯救城市而建，却也用来监视整座城市。","syn":"2099年，一座东南亚超级城市沿着发光的轨道电梯向太空攀升。飞行特工莉娜和凯尔发现，电梯正在复制每一位乘客的记忆。当莉娜的哥哥消失在不存在的楼层之间，他们在城市封锁天空之前登上了最后一班电梯。","eps":["天际电梯","零层","被复制的记忆","失踪的哥哥","楼层之间","封锁天空"]},"bamboo":{"title":"竹雾剑影","hook":"两柄剑，一个誓言。竹雾记得每一次背叛。","syn":"剑客林霜回到师父遇害的竹谷，遇见了带着同样破碎誓言的游侠萧辰。一个想夺取谷中秘籍的门派正在追捕他们。两人穿过雨、雾和旧日情义，最终只剩一个真相：真正的武器从来不是剑，而是那个承诺。","eps":["重返竹谷","破碎的誓言","雨落钢锋","隐藏的秘籍","暗影门派","一个承诺"]},"penang":{"title":"槟城季风","hook":"一把伞，一条雨街，一段等过季风的爱情。","syn":"糕点师林美玲回到乔治市，重新打开祖母的店屋咖啡馆。季风期间，她与建筑师阿里夫共用一把伞，而阿里夫正受雇把同一条街改建成酒店。在雨水、旧食谱和双方都未曾选择的期限之间，他们爱上了这座城市不肯出售的东西。","eps":["店屋钥匙","共撑一把伞","旧食谱","酒店方案","季风之夜","为雨留下"]},"pontianak":{"title":"香蕉树下的旧宅","hook":"香蕉树记得谁再也没有离开这栋房子。","syn":"姐弟艾莎和达尼什继承了城外一栋殖民时期的洋房，四周是香蕉树，楼上有一间锁着的房间。黄昏时，树丛间出现一个白衣女子，房子开始重演几十年前一场不幸的婚礼。想要离开，他们必须弄清庞蒂雅娜仍在呼唤谁的名字。","eps":["继承的房子","白衣女子","锁住的楼上","旧日婚礼","香蕉林","她呼唤的名字"]}};
 SERIES.forEach(function(s){
   var z = SERIES_ZH[s.id];
@@ -2047,6 +2317,11 @@ function toZh(str){
   else if((m = str.match(/^Episode (\d+) unlocked$/))){ out = "第" + m[1] + "集已解锁"; }
   else if((m = str.match(/^Watch 5-Second Demo Ad to Unlock Ep\. (\d+)$/))){ out = "观看 5 秒演示广告，解锁第" + m[1] + "集"; }
   else if((m = str.match(/^Unlocking Episode (\d+) in (\d+)s$/))){ out = m[2] + " 秒后解锁第" + m[1] + "集"; }
+  else if((m = str.match(/^(\d+) Episodes$/))){ out = "共 " + m[1] + " 集"; }
+  else if((m = str.match(/^Ep\. (\d+) \/ (\d+)$/))){ out = "第" + m[1] + "集 / 共" + m[2] + "集"; }
+  else if((m = str.match(/^Resume (.+), Ep\. (\d+)$/))){ out = "继续观看" + toZh(m[1]) + "，第" + m[2] + "集"; }
+  else if((m = str.match(/^Details for (.+)$/))){ out = toZh(m[1]) + "详情"; }
+  else if((m = str.match(/^Select episode (\d+)((?:, current)?(?:, locked)?)$/))){ out = "选择第" + m[1] + "集" + (m[2].indexOf("current") >= 0 ? "，正在观看" : "") + (m[2].indexOf("locked") >= 0 ? "，需解锁" : ""); }
   else if((m = str.match(/^Current tier: (.+)$/))){ out = "当前会员：" + toZh(m[1]); }
   else if((m = str.match(/^Next up: (.+)$/))){ out = "下一部：" + toZh(m[1]); }
   else if((m = str.match(/^(.+) Originals$/)) && has(ZH, m[1])){ out = ZH[m[1]] + "原创"; }
@@ -2073,7 +2348,8 @@ function i18nText(n){
     var core = rec.src.trim();
     if(core){
       var tr;
-      if(p.matches(".ep small")) tr = "免费";
+      if(p.hasAttribute("data-zh")) tr = p.getAttribute("data-zh");
+      else if(p.matches(".ep small")) tr = "免费";
       else tr = toZh(core);
       if(tr !== core){
         var a = rec.src.indexOf(core);
