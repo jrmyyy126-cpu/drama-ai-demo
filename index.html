@@ -922,7 +922,7 @@ html[lang="zh-CN"] .ai-video-badge{letter-spacing:.06em;font-size:11px}
     <div class="player" id="player">
       <canvas id="cv"></canvas>
       <img class="clip-poster" id="clipPoster" alt="" aria-hidden="true" decoding="async">
-      <video class="clip-video" id="clipVideo" muted loop playsinline webkit-playsinline preload="metadata" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
+      <video class="clip-video" id="clipVideo" muted playsinline webkit-playsinline preload="metadata" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
       <div class="ai-video-badge" id="aiVideoBadge" aria-hidden="true"><i></i><span data-zh="AI 实拍预告">AI VIDEO</span></div>
       <div class="pshade"></div>
       <div class="phead">
@@ -939,7 +939,7 @@ html[lang="zh-CN"] .ai-video-badge{letter-spacing:.06em;font-size:11px}
         <button id="muteBtn"><span class="ic">Mute</span><span>Sound</span></button>
       </div>
       <div class="pbottom">
-        <div class="spk" id="spk">NARRATOR</div>
+        <div class="spk" id="spk" data-no-i18n>NARRATOR</div>
         <div class="sub" id="sub"></div>
         <button type="button" class="ep-pick-btn" id="epPickBtn" aria-haspopup="dialog" aria-controls="epPicker" aria-expanded="false"><span id="epPickCurrent">Ep. 1 / 72</span><span class="ep-pick-action"><span data-zh="选集">Episodes</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></span></button>
         <div class="ctrls">
@@ -1817,6 +1817,34 @@ function recordProgress(){
 /* ---------------- Jade Court Ep. 1 real AI video clip ---------------- */
 var CLIP_SRC = "./videos/jade-court-ep1.mp4";
 var clipVideo = $("clipVideo"), clipPoster = $("clipPoster"), clipLoaded = false, clipSound = false;
+var clipPendingSeek = null, clipEndedHandled = false;
+function clipActive(){ return clipLoaded && clipWanted() && clipVideo.readyState >= 1 && isFinite(clipVideo.duration) && clipVideo.duration > 0; }
+function clipSeek(t){
+  if(!clipLoaded) return;
+  t = Math.max(0, t);
+  if(clipVideo.readyState >= 1 && isFinite(clipVideo.duration) && clipVideo.duration > 0){
+    clipPendingSeek = null;
+    try{ clipVideo.currentTime = Math.min(t, Math.max(0, clipVideo.duration - 0.05)); }catch(e){}
+    if(t < clipVideo.duration - 0.1) clipEndedHandled = false;
+  } else {
+    clipPendingSeek = t;
+  }
+}
+clipVideo.addEventListener("loadedmetadata", function(){
+  if(!clipLoaded) return;
+  clipVideo.playbackRate = S.speed;
+  if(clipPendingSeek !== null){ var t = clipPendingSeek; clipPendingSeek = null; clipSeek(t); }
+});
+clipVideo.addEventListener("ended", function(){
+  if(!clipWanted() || clipEndedHandled) return;
+  clipEndedHandled = true;
+  P.t = P.dur;
+  setPlaying(false);
+  updateHUD();
+  recordProgress();
+  var s = byId(P.id);
+  if(P.ep < s.eps){ setTimeout(function(){ if(playerOpen && !P.playing && P.t >= P.dur && !epPickerOpen) goEp(1); }, 600); }
+});
 function clipWanted(){ return playerOpen && P.id === "jade" && P.ep === 1; }
 function clipPosterUrl(){ var j = byId("jade"); return POSTER_URL.jade || (j && j.poster) || ""; }
 function showClipFrame(){ if(clipLoaded && clipVideo.readyState >= 2) clipVideo.classList.add("ready"); }
@@ -1850,7 +1878,10 @@ function syncClip(){
       clipSound = false;
       clipVideo.muted = true; clipVideo.defaultMuted = true;
       clipVideo.setAttribute("muted", "");
-      clipVideo.loop = true;
+      clipVideo.loop = false;
+      clipVideo.removeAttribute("loop");
+      clipVideo.playbackRate = S.speed;
+      clipPendingSeek = P.t;
       clipVideo.playsInline = true;
       clipVideo.setAttribute("playsinline", "");
       clipVideo.setAttribute("webkit-playsinline", "");
@@ -1948,16 +1979,30 @@ Array.prototype.forEach.call(document.querySelectorAll(".pill.spd"), function(b)
 
 // scrubber
 var scrub = $("scrub"), scrubbing = false;
-function scrubTo(clientX){ var r = scrub.getBoundingClientRect(); var f = Math.min(1, Math.max(0, (clientX - r.left) / r.width)); P.t = f * P.dur; updateHUD(); }
+function scrubTo(clientX){ var r = scrub.getBoundingClientRect(); var f = Math.min(1, Math.max(0, (clientX - r.left) / r.width)); P.t = f * P.dur; if(clipLoaded && clipWanted()){ clipSeek(P.t); if(P.t < P.dur - 0.1) clipEndedHandled = false; } updateHUD(); }
 scrub.addEventListener("pointerdown", function(e){ scrubbing = true; scrub.setPointerCapture(e.pointerId); scrubTo(e.clientX); });
 scrub.addEventListener("pointermove", function(e){ if(scrubbing) scrubTo(e.clientX); });
 scrub.addEventListener("pointerup", function(){ scrubbing = false; recordProgress(); });
 scrub.addEventListener("pointercancel", function(){ scrubbing = false; });
 
-function beatIndex(){ var s = byId(P.id); var n = s.lines.length; var f = P.dur / n; return Math.max(0, Math.min(n-1, Math.floor(P.t / f))); }
+/* Jade Court Ep. 1 — 36-second, 6-shot script (6s per beat), timed to videos/jade-court-ep1.mp4 */
+var JADE_EP1_LINES = [
+  {s:"NARRATOR", zhS:"旁白", bmS:"PENCERITA", en:"On the night of the Lantern Festival, a bride entered the Jade Court.", zh:"灯节那一夜，一位新娘走进了玉阙深宫。", bm:"Pada malam Pesta Tanglung, seorang pengantin melangkah masuk ke Istana Jed."},
+  {s:"LIN YAN", zhS:"林嫣", bmS:"LIN YAN", en:"They think I'm a pawn sent to die in this palace...", zh:"他们以为，我只是送进宫里任人摆布的棋子……", bm:"Mereka sangka aku cuma bidak yang dihantar mati di istana ini..."},
+  {s:"CROWN PRINCE", zhS:"太子", bmS:"PUTERA MAHKOTA", en:"No bride walks into my courtyard uninvited and leaves alive.", zh:"从未有新娘敢不请自来，还能活着走出我的寝宫。", bm:"Tiada pengantin yang melangkah masuk tanpa diundang dan keluar hidup-hidup."},
+  {s:"LIN YAN", zhS:"林嫣", bmS:"LIN YAN", en:"Then look closer, Your Highness. I brought the proof that clears your name.", zh:"那殿下不妨看清楚——我带来的，是能洗清您冤屈的铁证。", bm:"Kalau begitu pandanglah betul-betul, Tuanku. Aku bawa bukti yang membersihkan nama tuanku."},
+  {s:"CROWN PRINCE", zhS:"太子", bmS:"PUTERA MAHKOTA", en:"The Empress's secret seal... how do you have that?!", zh:"母后的密印……怎么会在你手里？！", bm:"Mohor rahsia Permaisuri... bagaimana ia boleh ada padamu?!"},
+  {s:"LIN YAN", zhS:"林嫣", bmS:"LIN YAN", en:"Marry me tonight — and tomorrow, we take the throne.", zh:"今晚娶我——明日，我们一起夺回王座。", bm:"Kahwini aku malam ini — dan esok, kita rampas takhta itu."}
+];
+function activeLines(){ if(P.id === "jade" && P.ep === 1) return JADE_EP1_LINES; return byId(P.id).lines; }
+function beatIndex(){
+  var n = activeLines().length;
+  if(P.id === "jade" && P.ep === 1){ return Math.max(0, Math.min(n-1, Math.floor(P.t / 6))); }
+  var f = P.dur / n; return Math.max(0, Math.min(n-1, Math.floor(P.t / f)));
+}
 function updateSubs(){
-  var s = byId(P.id), b = s.lines[beatIndex()];
-  $("spk").textContent = b.s;
+  var b = activeLines()[beatIndex()];
+  $("spk").textContent = S.lang === "zh" ? (b.zhS || b.s) : (S.lang === "bm" ? (b.bmS || b.s) : b.s);
   var sub = $("sub");
   sub.textContent = b[S.lang] || b.en;
   sub.classList.toggle("zh", S.lang === "zh");
@@ -2066,7 +2111,19 @@ function loop(now){
   try{
   if(playerOpen){
     var dt = Math.max(0, Math.min(0.1, (now - P.last) / 1000)); P.last = now;
-    if(P.playing && !scrubbing && !$("ad").classList.contains("on")){
+    if(clipActive() && !scrubbing){
+      // Jade Court Ep. 1: the 36s video is the clock, so subtitles, time readout and progress never drift.
+      if(clipVideo.playbackRate !== S.speed) clipVideo.playbackRate = S.speed;
+      P.t = Math.max(0, Math.min(P.dur, clipVideo.currentTime));
+      if(P.playing && clipVideo.ended && !clipEndedHandled){
+        clipEndedHandled = true;
+        P.t = P.dur;
+        setPlaying(false);
+        var sEnd = byId(P.id);
+        if(P.ep < sEnd.eps){ setTimeout(function(){ if(playerOpen && !P.playing && P.t >= P.dur && !epPickerOpen) goEp(1); }, 600); }
+      }
+      if(P.playing && now - lastSave > 2000){ lastSave = now; recordProgress(); }
+    } else if(P.playing && !scrubbing && !$("ad").classList.contains("on")){
       P.t += dt * S.speed;
       if(P.t >= P.dur){
         P.t = P.dur;
