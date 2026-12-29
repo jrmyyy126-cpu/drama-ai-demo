@@ -21,7 +21,16 @@ jobs:
       - name: Store the MP4 as true binary in the repository
         run: |
           f=videos/jade-court-ep1.mp4
-          if [ -f "$f" ] && ! head -c 64 "$f" | grep -aq ftyp; then
+          if ls videos/jade-court-ep1.mp4.b64.part* >/dev/null 2>&1; then
+            cat $(ls videos/jade-court-ep1.mp4.b64.part* | sort) | base64 -d > /tmp/jade-court-ep1.mp4
+            mv /tmp/jade-court-ep1.mp4 "$f"
+            rm -f videos/jade-court-ep1.mp4.b64.part*
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A videos
+            git commit -m "Store Jade Court Episode 1 clip as binary MP4"
+            git push origin HEAD:main
+          elif [ -f "$f" ] && ! head -c 64 "$f" | grep -aq ftyp; then
             base64 -d "$f" > /tmp/jade-court-ep1.mp4
             mv /tmp/jade-court-ep1.mp4 "$f"
             git config user.name "github-actions[bot]"
