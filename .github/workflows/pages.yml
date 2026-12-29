@@ -18,6 +18,15 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - name: Restore binary MP4 if the file was committed as base64 text
+        run: |
+          f=videos/jade-court-ep1.mp4
+          if [ -f "$f" ] && ! head -c 64 "$f" | grep -aq ftyp; then
+            base64 -d "$f" > /tmp/jade-court-ep1.mp4
+            mv /tmp/jade-court-ep1.mp4 "$f"
+          fi
+          ls -l "$f"
+          head -c 12 "$f" | xxd
       - uses: actions/configure-pages@v5
         with:
           enablement: true
