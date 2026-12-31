@@ -18,34 +18,30 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - name: Store the MP4 as true binary in the repository
+      - name: Store MP4 clips as true binary in the repository
         run: |
-          f=videos/jade-court-ep1.mp4
-          if ls videos/jade-court-ep1.mp4.b64.part* >/dev/null 2>&1; then
-            if [ -f videos/.assemble-ready ]; then
-              cat $(ls videos/jade-court-ep1.mp4.b64.part* | sort) | base64 -d > /tmp/jade-court-ep1.mp4
-              head -c 64 /tmp/jade-court-ep1.mp4 | grep -aq ftyp
-              mv /tmp/jade-court-ep1.mp4 "$f"
-              rm -f videos/jade-court-ep1.mp4.b64.part* videos/.assemble-ready
+          if [ -f videos/.assemble-ready ]; then
+            changed=0
+            for first in videos/*.mp4.b64.part00; do
+              [ -e "$first" ] || continue
+              base="${first%.b64.part00}"
+              tmp="/tmp/$(basename "$base")"
+              cat $(ls "${base}.b64.part"* | sort) | base64 -d > "$tmp"
+              head -c 64 "$tmp" | grep -aq ftyp
+              mv "$tmp" "$base"
+              rm -f "${base}.b64.part"*
+              changed=1
+            done
+            rm -f videos/.assemble-ready
+            if [ "$changed" -eq 1 ]; then
               git config user.name "github-actions[bot]"
               git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
               git add -A videos
-              git commit -m "Store Jade Court Episode 1 clip as binary MP4"
+              git commit -m "Store assembled episode clips as binary MP4"
               git push origin HEAD:main
-            else
-              echo "Parts present but assembly marker missing; waiting for remaining parts."
             fi
-          elif [ -f "$f" ] && ! head -c 64 "$f" | grep -aq ftyp; then
-            base64 -d "$f" > /tmp/jade-court-ep1.mp4
-            mv /tmp/jade-court-ep1.mp4 "$f"
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add "$f"
-            git commit -m "Store Jade Court Episode 1 clip as binary MP4"
-            git push origin HEAD:main
           fi
-          ls -l "$f"
-          head -c 12 "$f" | xxd
+          ls -l videos/*.mp4
       - uses: actions/configure-pages@v5
         with:
           enablement: true
