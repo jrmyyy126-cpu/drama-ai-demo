@@ -890,7 +890,7 @@ html[lang="zh-CN"] .ai-video-badge{letter-spacing:.06em;font-size:11px}
     <!-- PLANS -->
     <section class="view" id="v-plans" data-view="plans">
       <div class="top">
-        <div><div class="eyebrow">Profile &amp; Membership</div><h1 class="page">Plans</h1></div>
+        <div><div class="eyebrow">Profile & Membership</div><h1 class="page">Plans</h1></div>
         <div class="badge">Investor Demo</div>
       </div>
       <div class="profile"><div class="avatar">DA</div><div><b>Founder preview</b><span id="tierLine">Current tier: Free</span></div></div>
@@ -1202,28 +1202,28 @@ var PLANS = {
   plus:{name:"Plus", monthly:"RM 9.90", annual:"RM 99", sub:"Ad-free, early access, two devices", rec:true,
     feats:["Ad-free full catalogue","1080p playback","2 devices","Early access","Offline downloads"]}
 };
-var EP_LEN = function(ep){ return ep === 1 ? 36 : (ep === 2 ? 31 : 30 + ((ep * 7) % 9)); };
+var EP_LEN = function(ep, id){ if(ep === 1 && id === "signal") return 25; return ep === 1 ? 36 : (ep === 2 ? 31 : 30 + ((ep * 7) % 9)); };
 
 /* ---------------- state ---------------- */
 var KEY = "dramaai.demo.v1";
-var DEF = function(){ return {plan:"free", billing:"annual", adUnlocked:{}, saved:["lanterns"], liked:{}, progress:{jade:{ep:3,t:EP_LEN(3)*.68}, signal:{ep:2,t:EP_LEN(2)*.42}}, watchOrder:["jade","signal"], cwVersion:1, lang:"en", speed:1, muted:true}; };
+var DEF = function(){ return {plan:"free", billing:"annual", adUnlocked:{}, saved:["lanterns"], liked:{}, progress:{jade:{ep:3,t:EP_LEN(3,"jade")*.68}, signal:{ep:1,t:0}}, watchOrder:["jade","signal"], cwVersion:2, lang:"en", speed:1, muted:true}; };
 var S = load();
 function load(){
   try{
     var r = localStorage.getItem(KEY);
     if(r){
       var o = JSON.parse(r), d = DEF();
-      var needsMigration = o.cwVersion !== 1;
+      var needsMigration = o.cwVersion !== 2;
       for(var k in d){ if(!(k in o)) o[k]=d[k]; }
       if(needsMigration){
         // Preserve episodes the returning viewer actually watched; replace only untouched old demo seeds.
         var pr = o.progress || {};
         if(pr.orchard && pr.orchard.ep === 2 && pr.orchard.t === 6) delete pr.orchard;
-        if(!pr.signal || (pr.signal.ep === 1 && pr.signal.t === 3)) pr.signal = d.progress.signal;
+        if(!pr.signal || (pr.signal.ep === 1 && pr.signal.t === 3) || (pr.signal.ep === 2 && Math.abs((pr.signal.t || 0) - EP_LEN(2) * 0.42) < 1)) pr.signal = d.progress.signal;
         if(!pr.jade) pr.jade = d.progress.jade;
         o.progress = pr;
         o.watchOrder = ["jade","signal"].concat(Object.keys(pr).filter(function(id){ return id !== "jade" && id !== "signal"; }));
-        o.cwVersion = 1;
+        o.cwVersion = 2;
       }
       if(!o.progress || typeof o.progress !== "object") o.progress = d.progress;
       if(!Array.isArray(o.watchOrder)) o.watchOrder = Object.keys(o.progress);
@@ -1336,7 +1336,7 @@ function top10HTML(){
 }
 function collectionHTML(){
   return '<section class="coll" id="collectionBanner">' +
-    '<div class="coll-k">Dynasty &amp; Legends</div>' +
+    '<div class="coll-k">Dynasty & Legends</div>' +
     '<div class="coll-s">Featured Collection</div>' +
     '<div class="coll-posters">' + COLLECTION.map(function(id){
       var s = byId(id);
@@ -1679,7 +1679,7 @@ function renderList(){
   ids.sort(function(a,b){ return (a==="orchard"?-1:0) - (b==="orchard"?-1:0); });
   $("cont").innerHTML = ids.length ? ids.map(function(id){
     var s = byId(id), p = S.progress[id];
-    var pct = Math.min(100, Math.round(((p.ep-1) + (p.t||0)/EP_LEN(p.ep)) / s.eps * 100) + 2);
+    var pct = Math.min(100, Math.round(((p.ep-1) + (p.t||0)/EP_LEN(p.ep, id)) / s.eps * 100) + 2);
     return '<button class="li" data-act="resume" data-id="'+id+'"><span class="th">'+posterImg(s)+'</span><span style="flex:1"><b>'+esc(s.title)+'</b><span>Resume Ep. '+p.ep+'</span><span class="bar"><i style="width:'+pct+'%"></i></span></span></button>';
   }).join("") : '<div class="empty" style="padding:0">Nothing yet. Start an episode and it will show up here.</div>';
   $("saved").innerHTML = S.saved.length ? S.saved.map(function(id){ return cardHTML(byId(id)); }).join("") : '';
@@ -1761,14 +1761,14 @@ $("adCancel").onclick = function(){ clearInterval(adTimer); adTimer = null; $("a
 
 /* ---------------- player ---------------- */
 var playerOpen = false, fySeries = "signal", playerFrom = "home";
-var P = {id:"signal", ep:1, t:0, dur:36, playing:false, last:0};
+var P = {id:"signal", ep:1, t:0, dur:25, playing:false, last:0};
 var cv = $("cv"), cx = cv.getContext("2d");
 
 function openPlayer(id, ep, from){
   var s = byId(id);
   if(from) playerFrom = from;
   if(!playerOpen) returnTo = tab;
-  P.id = id; P.ep = ep; P.dur = EP_LEN(ep);
+  P.id = id; P.ep = ep; P.dur = EP_LEN(ep, id);
   var pr = S.progress[id];
   P.t = (pr && pr.ep === ep && pr.t && pr.t < P.dur - 2) ? pr.t : 0;
   playerOpen = true;
@@ -1814,10 +1814,14 @@ function recordProgress(){
   renderContinueWatching(false);
 }
 
-/* ---------------- Jade Court Ep. 1 real AI video clip ---------------- */
-var CLIP_SRC = "./videos/jade-court-ep1.mp4";
-var clipVideo = $("clipVideo"), clipPoster = $("clipPoster"), clipLoaded = false, clipSound = false;
+/* ---------------- Ep. 1 real AI video clips (Jade Court & Signal Lost) ---------------- */
+var CLIP_MAP = {
+  jade: "./videos/jade-court-ep1.mp4",
+  signal: "./videos/signal-lost-ep1.mp4"
+};
+var clipVideo = $("clipVideo"), clipPoster = $("clipPoster"), clipLoaded = false, clipLoadedSrc = "", clipSound = false;
 var clipPendingSeek = null, clipEndedHandled = false;
+function clipSrc(){ return (playerOpen && P.ep === 1 && CLIP_MAP[P.id]) || ""; }
 function clipActive(){ return clipLoaded && clipWanted() && clipVideo.readyState >= 1 && isFinite(clipVideo.duration) && clipVideo.duration > 0; }
 function clipSeek(t){
   if(!clipLoaded) return;
@@ -1845,8 +1849,8 @@ clipVideo.addEventListener("ended", function(){
   var s = byId(P.id);
   if(P.ep < s.eps){ setTimeout(function(){ if(playerOpen && !P.playing && P.t >= P.dur && !epPickerOpen) goEp(1); }, 600); }
 });
-function clipWanted(){ return playerOpen && P.id === "jade" && P.ep === 1; }
-function clipPosterUrl(){ var j = byId("jade"); return POSTER_URL.jade || (j && j.poster) || ""; }
+function clipWanted(){ return !!clipSrc(); }
+function clipPosterUrl(){ var s = byId(P.id); return POSTER_URL[P.id] || (s && s.poster) || ""; }
 function showClipFrame(){ if(clipLoaded && clipVideo.readyState >= 2) clipVideo.classList.add("ready"); }
 clipVideo.addEventListener("loadeddata", showClipFrame);
 clipVideo.addEventListener("playing", showClipFrame);
@@ -1865,7 +1869,7 @@ function syncClipPlayback(){
   }
 }
 function syncClip(){
-  var want = clipWanted();
+  var src = clipSrc(), want = !!src;
   $("player").classList.toggle("clip-on", want);
   $("aiVideoBadge").classList.toggle("on", want);
   if(want){
@@ -1873,9 +1877,11 @@ function syncClip(){
     if(pu && clipPoster.getAttribute("src") !== pu) clipPoster.src = pu;
     if(pu && clipVideo.getAttribute("poster") !== pu) clipVideo.setAttribute("poster", pu);
     clipPoster.classList.add("on");
-    if(!clipLoaded){
+    if(!clipLoaded || clipLoadedSrc !== src){
       clipLoaded = true;
+      clipLoadedSrc = src;
       clipSound = false;
+      clipEndedHandled = false;
       clipVideo.muted = true; clipVideo.defaultMuted = true;
       clipVideo.setAttribute("muted", "");
       clipVideo.loop = false;
@@ -1887,7 +1893,7 @@ function syncClip(){
       clipVideo.setAttribute("webkit-playsinline", "");
       clipVideo.preload = "auto";
       clipVideo.classList.remove("ready");
-      clipVideo.src = CLIP_SRC;
+      clipVideo.src = src;
       clipVideo.load();
     }
     clipVideo.classList.add("on");
@@ -1897,6 +1903,7 @@ function syncClip(){
     clipPoster.classList.remove("on");
     if(clipLoaded){
       clipLoaded = false;
+      clipLoadedSrc = "";
       clipVideo.removeAttribute("src");
       clipVideo.load();
     }
@@ -1994,10 +2001,23 @@ var JADE_EP1_LINES = [
   {s:"CROWN PRINCE", zhS:"太子", bmS:"PUTERA MAHKOTA", en:"The Empress's secret seal... how do you have that?!", zh:"母后的密印……怎么会在你手里？！", bm:"Mohor rahsia Permaisuri... bagaimana ia boleh ada padamu?!"},
   {s:"LIN YAN", zhS:"林嫣", bmS:"LIN YAN", en:"Marry me tonight — and tomorrow, we take the throne.", zh:"今晚娶我——明日，我们一起夺回王座。", bm:"Kahwini aku malam ini — dan esok, kita rampas takhta itu."}
 ];
-function activeLines(){ if(P.id === "jade" && P.ep === 1) return JADE_EP1_LINES; return byId(P.id).lines; }
+/* Signal Lost Ep. 1 — 25-second, 5-shot script (5s per beat), timed to videos/signal-lost-ep1.mp4 */
+var SIGNAL_EP1_LINES = [
+  {s:"SIGNAL LOST", zhS:"信号失联", bmS:"SIGNAL LOST", en:"Kuala Lumpur · Midnight. A distress frequency cuts through the storm.", zh:"吉隆坡·午夜。一道求救频率划破暴雨夜空。", bm:"Kuala Lumpur · Tengah malam. Satu frekuensi kecemasan membelah ribut."},
+  {s:"BROADCAST", zhS:"神秘广播", bmS:"SIARAN", en:"\"Don't open the tunnel gates tonight... stay indoors.\"", zh:"“今晚别打开隧道闸门……留在室内。”", bm:"\"Jangan buka pintu terowong malam ini... kekal di dalam.\""},
+  {s:"AINA", zhS:"艾娜", bmS:"AINA", en:"Wait... that's my own voice.", zh:"等等……那是我自己的声音。", bm:"Tunggu... itu suara saya sendiri."},
+  {s:"REZA", zhS:"礼萨", bmS:"REZA", en:"Aina, that tower was never finished. Who's inside?", zh:"艾娜，那座塔从未完工。是谁在里面？", bm:"Aina, menara itu tak pernah siap. Siapa di dalam?"},
+  {s:"BROADCAST", zhS:"神秘广播", bmS:"SIARAN", en:"\"Run! Tomorrow's signal — he's right behind you!\"", zh:"“快跑！这是明天的信号——他就在你身后！”", bm:"\"Lari! Isyarat dari esok — dia betul-betul di belakang kamu!\""}
+];
+function activeLines(){
+  if(P.id === "jade" && P.ep === 1) return JADE_EP1_LINES;
+  if(P.id === "signal" && P.ep === 1) return SIGNAL_EP1_LINES;
+  return byId(P.id).lines;
+}
 function beatIndex(){
   var n = activeLines().length;
   if(P.id === "jade" && P.ep === 1){ return Math.max(0, Math.min(n-1, Math.floor(P.t / 6))); }
+  if(P.id === "signal" && P.ep === 1){ return Math.max(0, Math.min(n-1, Math.floor(P.t / 5))); }
   var f = P.dur / n; return Math.max(0, Math.min(n-1, Math.floor(P.t / f)));
 }
 function updateSubs(){
